@@ -50,6 +50,19 @@
   --inverse-primary: #c8c6c5;
 
   --scrim: rgba(0, 0, 0, 0.6);
+
+  /* Dual-theme architectural canvas background (Light) */
+  --bg-dot-color: rgba(116, 120, 120, 0.22);
+  --bg-ambient-top: radial-gradient(
+    ellipse 80% 45% at 50% 0%,
+    rgba(28, 27, 27, 0.045),
+    transparent 70%
+  );
+  --bg-ambient-edge: radial-gradient(
+    circle at 88% 88%,
+    rgba(116, 120, 120, 0.05),
+    transparent 45%
+  );
 }
 
 .dark {
@@ -95,6 +108,19 @@
   --inverse-primary: #5f5e5e;
 
   --scrim: rgba(14, 14, 14, 0.8);
+
+  /* Dual-theme architectural canvas background (Dark) */
+  --bg-dot-color: rgba(142, 145, 146, 0.16);
+  --bg-ambient-top: radial-gradient(
+    ellipse 80% 45% at 50% 0%,
+    rgba(229, 226, 225, 0.065),
+    transparent 70%
+  );
+  --bg-ambient-edge: radial-gradient(
+    circle at 88% 88%,
+    rgba(200, 198, 197, 0.045),
+    transparent 45%
+  );
 }
 
 /* ============================================================================
@@ -369,6 +395,17 @@
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
+}
+
+@utility bg-swiss-canvas {
+  background-color: var(--surface);
+  background-image:
+    var(--bg-ambient-top),
+    var(--bg-ambient-edge),
+    radial-gradient(var(--bg-dot-color) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  background-position: 0 0, 0 0, 0 0;
+  background-attachment: fixed, fixed, scroll;
 }
 
 /* ============================================================================

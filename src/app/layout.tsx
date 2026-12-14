@@ -57,7 +57,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+      <body className="bg-swiss-canvas text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
         {children}
       </body>
     </html>
