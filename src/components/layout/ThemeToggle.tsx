@@ -7,12 +7,42 @@ import { Button } from "@/components/ui";
 const THEME_STORAGE_KEY = "krit-theme";
 const THEME_EVENT = "krit-theme-change";
 
+function getSavedTheme(): "light" | "dark" | null {
+  try {
+    const val = localStorage.getItem(THEME_STORAGE_KEY);
+    return val === "dark" || val === "light" ? val : null;
+  } catch {
+    return null;
+  }
+}
+
 function subscribeTheme(callback: () => void) {
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const handleMediaChange = (e: MediaQueryListEvent) => {
+    if (getSavedTheme() === null) {
+      document.documentElement.classList.toggle("dark", e.matches);
+      callback();
+    }
+  };
+
+  const handleStorageChange = (e: StorageEvent) => {
+    if (e.key === THEME_STORAGE_KEY) {
+      const nextDark =
+        e.newValue === "dark" || (e.newValue === null && mediaQuery.matches);
+      document.documentElement.classList.toggle("dark", nextDark);
+      callback();
+    }
+  };
+
   window.addEventListener(THEME_EVENT, callback);
-  window.addEventListener("storage", callback);
+  window.addEventListener("storage", handleStorageChange);
+  mediaQuery.addEventListener("change", handleMediaChange);
+
   return () => {
     window.removeEventListener(THEME_EVENT, callback);
-    window.removeEventListener("storage", callback);
+    window.removeEventListener("storage", handleStorageChange);
+    mediaQuery.removeEventListener("change", handleMediaChange);
   };
 }
 

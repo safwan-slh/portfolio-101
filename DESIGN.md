@@ -14,7 +14,7 @@
 The **Neo-Swiss Fullstack Portfolio** pairs the mathematical discipline of International Typographic Style with modern technical minimalism and editorial monochrome contrast. Content sits on an architectural grid delineated by `1px` hairlines, `+` crosshair registration markers, 4-corner L-brackets, and dashed geometric orbit rings.
 
 - **Tone & Voice:** Direct, technical, understated. Focus on architecture, latency, throughput, and production outcomes. Avoid marketing buzzwords.
-- **Theme Support:** Light mode (warm architectural paper + deep carbon ink) is default; class-based Dark mode (`class="dark"` on `<html>`, persisted in `localStorage` under `krit-theme`) is supported across all pages.
+- **Theme Support:** Defaults to the user's OS preference (`prefers-color-scheme: dark`) on first visit with zero-FOUC hydration, and supports manual class-based Light/Dark toggling (`class="dark"` on `<html>`, persisted in `localStorage` under `krit-theme`) across all pages and tabs.
 
 ---
 
