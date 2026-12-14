@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import type { AboutContactContent } from "@/data";
 import {
   Button,
@@ -52,6 +52,36 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
         eyebrow={content.header.eyebrow}
         title={content.header.title}
         withBottomDivider
+        actions={
+          <>
+            <Button
+              href={content.headerActions.cv.href}
+              variant="secondary"
+              size="base"
+            >
+              <span>{content.headerActions.cv.label}</span>
+              <ArrowUpRight
+                className="w-3.5 h-3.5 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            </Button>
+
+            <Button
+              href={content.headerActions.resume.href}
+              download={content.headerActions.resume.download}
+              variant="primary"
+              size="base"
+            >
+              <span>{content.headerActions.resume.label}</span>
+              <Download
+                className="w-3.5 h-3.5 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-y-0.5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            </Button>
+          </>
+        }
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start relative z-10">

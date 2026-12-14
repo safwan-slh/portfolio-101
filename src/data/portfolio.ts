@@ -239,6 +239,17 @@ export const ABOUT_CONTACT_CONTENT: AboutContactContent = {
     eyebrow: "05 / ABOUT & CONTACT",
     title: "Let’s Build Together",
   },
+  headerActions: {
+    cv: {
+      label: "View CV",
+      href: "/cv",
+    },
+    resume: {
+      label: "Resume",
+      href: "/resume.pdf",
+      download: true,
+    },
+  },
   portrait: {
     src: "/images/engineer_portrait.jpg",
     alt: "Black and white studio portrait of Krit Srisai",

@@ -3,10 +3,11 @@ import type {
   ButtonHTMLAttributes,
   ReactNode,
 } from "react";
+import Link from "next/link";
 import { CornerBrackets } from "./CornerBrackets";
 
 export type ButtonVariant = "primary" | "secondary" | "utility";
-export type ButtonSize = "sm" | "compact" | "md" | "icon";
+export type ButtonSize = "sm" | "compact" | "base" | "md" | "icon";
 
 interface ButtonBaseProps {
   variant?: ButtonVariant;
@@ -34,6 +35,7 @@ export type ButtonProps = ButtonAsButtonProps | ButtonAsAnchorProps;
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   sm: "px-gutter-sm py-gutter-xs text-label-sm",
   compact: "px-gutter-sm py-gutter-xs text-label-md",
+  base: "px-gutter-md py-gutter-sm text-label-md",
   md: "px-gutter-lg py-gutter-md text-label-lg",
   icon: "p-1.5",
 };
@@ -41,6 +43,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 const INNER_GAP_CLASSES: Record<ButtonSize, string> = {
   sm: "gap-gutter-xs",
   compact: "gap-gutter-xs",
+  base: "gap-gutter-sm",
   md: "gap-gutter-sm",
   icon: "",
 };
@@ -48,6 +51,7 @@ const INNER_GAP_CLASSES: Record<ButtonSize, string> = {
 const BRACKET_SIZE: Record<ButtonSize, "sm" | "md"> = {
   sm: "sm",
   compact: "sm",
+  base: "sm",
   md: "md",
   icon: "sm",
 };
@@ -126,6 +130,14 @@ export function Button(props: ButtonProps) {
 
   if ("href" in rest && typeof rest.href === "string") {
     const { href, ...anchorProps } = rest;
+    const isInternalRoute = href.startsWith("/") && !anchorProps.download;
+    if (isInternalRoute) {
+      return (
+        <Link href={href} className={sharedClasses} {...anchorProps}>
+          {innerContent}
+        </Link>
+      );
+    }
     return (
       <a href={href} className={sharedClasses} {...anchorProps}>
         {innerContent}

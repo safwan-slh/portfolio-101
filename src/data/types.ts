@@ -91,6 +91,17 @@ export interface DirectChannelLink {
 
 export interface AboutContactContent {
   header: SectionHeadingMeta;
+  headerActions: {
+    cv: {
+      label: string;
+      href: string;
+    };
+    resume: {
+      label: string;
+      href: string;
+      download?: boolean;
+    };
+  };
   portrait: {
     src: string;
     alt: string;
