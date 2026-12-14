@@ -147,8 +147,8 @@ Sharp architectural geometry throughout; pills are avoided for tags and buttons.
 
 | Token | Value | Usage |
 | :--- | :--- | :--- |
-| `none` | `0px` | Editorial portrait image (`rounded-none`), full-width rows, corner-bracketed controls |
-| `sm` / `DEFAULT` | `2px` | Project cards, tech stack badges, contact form container & inputs, modal panel, portrait frame |
+| `none` | `0px` | Editorial portrait image (`rounded-none`) |
+| `sm` / `DEFAULT` | `2px` | Buttons (`Button`), Direct Channel rows, project cards, tech stack badges, contact form container & inputs, modal panel, portrait frame |
 | `md` | `4px` | Available in token scale (unused in current screens) |
 | `full` | `9999px` | Strictly reserved for status dots (`w-2 h-2`), nav indicator dots, timeline nodes, target reticle, and dashed orbit rings |
 
@@ -199,10 +199,11 @@ Sharp architectural geometry throughout; pills are avoided for tags and buttons.
 - **Drop Shadows:** **None** on cards, headers, buttons, or panels. The sole subtle elevation exception in the inspected screens is `shadow-sm` on the Case Study Modal dialog panel (`#case-study-panel`), paired with a crisp `1px` `outline` border.
 
 ### Signature Architectural Visual Motifs
-1. **4-Corner L-Shaped Registration Brackets:** Four absolutely positioned `<span>` corner marks (`border-t border-l`, `border-t border-r`, `border-b border-l`, `border-b border-r`) instead of full 4-sided borders:
-   - Hero headline frame: `12×12px` (`w-3 h-3`), `outline` color.
-   - Primary/Secondary CTA buttons: `8×8px` (`w-2 h-2`), `primary` (primary CTA) or `outline` (secondary CTA).
-   - Compact controls (Theme toggle, Back-to-Top, Card action buttons, Modal controls, CV bar buttons): `6×6px` (`w-1.5 h-1.5`), `outline` (or `primary` on modal primary repo link).
+1. **4-Corner L-Shaped Registration Brackets (`CornerBrackets`):** Four absolutely positioned `<span>` corner marks (`border-t border-l`, `border-t border-r`, `border-b border-l`, `border-b border-r`):
+   - **Hero headline frame (`align="inset"`):** `12×12px` (`w-3 h-3`), `outline` color, placed without an outer border.
+   - **Interactive Buttons (`align="border"`):** Positioned flush over the button's `1px` `outline-variant` hairline border (`-top-px`, `-bottom-px`, `-left-px`, `-right-px`) so corner brackets align seamlessly without double-pixel thickness:
+     - `primary` / `md` CTAs: `8×8px` (`w-2 h-2`), `primary` tone.
+     - `secondary` (`md`) & `utility` (`sm`, `compact`, `icon`) controls: `6×6px` (`w-1.5 h-1.5`) or `8×8px` (`w-2 h-2`), `outline` tone tightening to `primary` on hover (`hoverPrimary`).
 2. **Crosshair (`+`) Intersection Markers:** `15×15` viewBox SVG (`M7.5 0V15M0 7.5H15`, `stroke-width="1"`, `w-4 h-4`, `outline` color) placed at left grid seams and the center of the 2×2 project grid.
 3. **Dashed Geometric Orbit Rings:**
    - Hero background: `480×480px` circle (`rounded-full border border-dashed border-light-outline-variant/80`), centered behind the headline (`hidden md:block`).
@@ -215,16 +216,21 @@ Sharp architectural geometry throughout; pills are avoided for tags and buttons.
 
 | Token | Duration | Delay | Timing Function | Usage |
 | :--- | :--- | :--- | :--- | :--- |
-| `state-change` | `120ms` | `0ms` | `ease-out` | Button/row color inversions, border transitions, arrow icon shifts |
-| `nav-track` | `240ms` | `0ms` | `cubic-bezier(0.2, 0, 0, 1)` | Active nav dot scale (`scale-75` ↔ `scale-125`), nav number color changes |
+| `state-change` | `120ms` | `0ms` | `ease-out` | Button/row text & border transitions, bracket tightening, active press scale, directional icon nudges |
+| `nav-track` | `240ms` | `0ms` | `cubic-bezier(0.2, 0, 0, 1)` | Button & Direct Channel left-to-right hover fill sweep (`scale-x-0` → `scale-x-100`), active nav dot scale (`scale-75` ↔ `scale-125`), nav number color changes |
 | `surface-enter` | `300ms` | `0ms` | `cubic-bezier(0.2, 0, 0, 1)` | Curved-arc nav slot `translate3d` & `opacity` sliding window; Back-to-Top reveal (`translate-y-2 opacity-0` → `translate-y-0 opacity-100`) |
 
 ### Interactive States (Hover, Focus, Active, Selection)
 
-- **Primary Corner-Bracket CTAs & Card Action Buttons:** Hover inverts background to `primary` (`#000000` / `#C8C6C5`) and text to `on-primary` (`#FFFFFF` / `#313030`). Directional icons nudge `2px` along their axis (`north_east`: `translate-x-0.5 -translate-y-0.5`; `south_east`: `translate-x-0.5 translate-y-0.5`; `west`: `-translate-x-0.5`).
-- **Secondary / Utility Corner-Bracket Buttons:** Hover shifts surface from `surface` → `surface-container-low` and deepens muted text to `on-surface`.
-- **Project Cards:** Entire card is clickable (`cursor-pointer`); hover darkens `1px` border from `outline-variant` → `primary`.
-- **Direct Channel Rows (Email Copy / GitHub / LinkedIn):** Hover performs full monochrome inversion (`hover:bg-inverse-surface hover:text-inverse-on-surface`). Clicking Copy Email updates status label to `COPIED` for `2000ms`.
+- **Unified Button System (`src/components/ui/Button.tsx`):**
+  - **Rest state:** Sharp `2px` (`rounded-sm`) frame combining a full `1px` `outline-variant` hairline border with border-aligned (`-inset-px`) `CornerBrackets` and uppercase `Spline Sans Mono` typography.
+  - **`primary` variant** (*Hero primary CTA, Form Submit, Modal Repository*): Subtle vertical monochrome tonal gradient (`from-surface-container-lowest to-surface-container-low` in light / `dark:from-surface-container dark:to-surface-container-low` in dark) with `primary` corner brackets. Hover triggers a left-to-right `bg-primary` sweep (`scale-x-0` → `scale-x-100`, `240ms` `nav-track`), tightens border to `primary`, and inverts foreground to `on-primary`.
+  - **`secondary` variant** (*Hero secondary CTA*): `bg-surface/90` with `outline` corner brackets. Hover sweeps `bg-surface-container-high/85` left-to-right and tightens both the hairline border and corner brackets to `primary`.
+  - **`utility` variant** (*Theme Toggle, Back-to-Top, Modal Prev/Next/Close, Card Actions*): Compact `bg-surface/90` control with `sm` `outline` brackets; sweeps `bg-surface-container-low` by default or solid `bg-primary` when `invertOnHover` is enabled (*Card Actions, Modal Close*). Supports `muted` (`on-surface-variant` → `on-surface` on hover).
+  - **Sizes:** `md` (`px-gutter-lg py-gutter-md`, `label-lg`), `compact` (`px-gutter-sm py-gutter-xs`, `label-md`), `sm` (`px-gutter-sm py-gutter-xs`, `label-sm`), `icon` (`p-1.5` square).
+  - **Directional Icons & Active/Disabled States:** Trailing/leading Lucide icons nudge `2px` along their direction on hover (`ArrowUpRight`: `translate-x-0.5 -translate-y-0.5`, `ArrowDownRight`: `translate-x-0.5 translate-y-0.5`, `ArrowUp`: `-translate-y-0.5`, `ArrowLeft`/`ArrowRight`: `±translate-x-0.5`). Active press scales subtly (`active:scale-[0.985]`). Disabled state renders at `opacity-50` with `cursor-not-allowed`.
+- **Project Cards:** Entire card is clickable (`cursor-pointer`) with subtle diagonal monochrome tonal gradient (`bg-linear-to-br`); hover darkens `1px` border from `outline-variant` → `primary` and subtly nudges the card's action arrow.
+- **Direct Channel Rows (Email Copy / GitHub / LinkedIn):** Full-width `1px` bordered `rounded-sm` rows; hover sweeps `bg-inverse-surface` left-to-right (`240ms` `nav-track`), inverts text to `inverse-on-surface`, shifts border to `inverse-surface`, and nudges `ArrowUpRight`. Clicking Copy Email updates status label to `COPIED` for `2000ms`.
 - **Quick Links & Inline Links:** Hover shifts `on-surface-variant` → `on-surface` and adds `underline underline-offset-4`.
 - **Curved-Arc Navigation Items:**
   - Sliding window displays relative slots `-1`, `0` (active), `+1`, `+2` at fixed arc coordinates (`(68,122)`, `(88,214)`, `(68,306)`, `(20,382)`); items outside that window fade to `opacity-0` off the top/bottom of the arc.
@@ -294,18 +300,19 @@ Sharp architectural geometry throughout; pills are avoided for tags and buttons.
 
 | Component | Variants / States | Key Characteristics |
 | :--- | :--- | :--- |
-| **`CornerBracketFrame` / `BracketButton`** | `primary` (fill invert on hover, `w-2` brackets), `secondary` (subtle tint on hover, `w-2` brackets), `compact` (`w-1.5` brackets for utility controls), `headline-frame` (`w-3` brackets, non-interactive) | Renders 4 corner L-brackets via CSS borders; supports leading/trailing Material Symbols icons with directional hover nudge. |
+| **`Button`** (`src/components/ui/Button.tsx`) | Variants: `primary`, `secondary`, `utility` (+ `invertOnHover`, `muted`); Sizes: `md`, `compact`, `sm`, `icon`; Polymorphic `<button>` or `<a>` (`href`) | `1px` `outline-variant` hairline border (`rounded-sm`), flush border-aligned `CornerBrackets`, subtle tonal gradient on `primary`, left-to-right `scale-x` hover sweep (`240ms`), `active:scale-[0.985]`, and `swiss-focus-ring`. |
+| **`CornerBrackets`** (`src/components/ui/CornerBrackets.tsx`) | Sizes: `sm` (`6px`), `md` (`8px`), `lg` (`12px`); Tones: `outline`, `primary` (+ `hoverPrimary`); Alignment: `inset`, `border` (`-inset-px`) | Renders 4 corner L-brackets via CSS borders; used standalone on Hero headline (`inset`) and flush over the `1px` hairline border inside `Button` (`border`). |
 | **`CrosshairMarker`** | Seam intersection, Grid center | `15×15` SVG `+` in `outline` color, `pointer-events-none`. |
 | **`StatusBadge` / `TechTag`** | `dot` (`w-2 h-2 rounded-full`), `project-tag` (`surface-container`, `label-sm` uppercase), `skill-tag` (`surface-container-low`, `label-md` mixed case), `numeric` (`primary` fill) | Sharp `2px` (`rounded-sm`) corners, `1px` `outline-variant` hairline border, `Spline Sans Mono`. |
 | **`SectionHeader`** | Portfolio two-column (eyebrow + `display-md` left, `body-md` right), Simple single-column (About), Compact mono-only (CV) | Standardizes `0X / SECTION NAME` eyebrow rhythm and spacing (`pb-gutter-xl mb-gutter-xl`). |
-| **`ProjectCard`** | Default, Hover (`border-primary`) | `surface-container-low`, `2px` radius, hairline header/footer dividers, stack badge list, metric readout, and compact `BracketButton` action. |
-| **`CaseStudyModal`** | Closed, Open (`chronos` \| `kinetix` \| `aether` \| `vektor`) | Accessible `role="dialog" aria-modal="true"`, `Escape` & backdrop close, 3-row hairline breakdown, `← PREV` / `NEXT →` cycling. |
+| **`ProjectCard`** | Default, Hover (`border-primary`) | Subtle diagonal monochrome tonal gradient (`bg-linear-to-br`), `2px` radius, hairline header/footer dividers, stack badge list, metric readout, and `Button` (`utility`, `compact`, `invertOnHover`). |
+| **`CaseStudyModal`** | Closed, Open (`chronos` \| `kinetix` \| `aether` \| `vektor`) | Accessible `role="dialog" aria-modal="true"`, `Escape` & backdrop close, 3-row hairline breakdown, `← PREV` / `NEXT →` cycling (`Button utility sm`), and `REPOSITORY ↗` (`Button primary sm`). |
 | **`MatrixRow` / `TimelineRow`** | Skill matrix (`3/6/3` cols), Experience timeline (`3/6/3` cols with active/past/education node dot), CV experience (`4/8` cols) | Consistent `12-col` hairline-divided row primitive. |
-| **`DirectChannelRow`** | Copy-to-clipboard button (`COPY EMAIL` → `COPIED`), External link (`↗`) | Full-width `1px` bordered row with `inverse-surface` hover inversion. |
+| **`DirectChannelRow`** | Copy-to-clipboard button (`COPY EMAIL` → `COPIED`), External link (`↗`) | Full-width `1px` bordered `rounded-sm` row with left-to-right `inverse-surface` hover sweep (`240ms`). |
 | **`CurvedArcNav`** | Desktop fixed rail (`lg+`) | SVG circular arc + dynamic `stroke-dashoffset` progress + 4-slot sliding window (`-1, 0, +1, +2`) driven by `requestAnimationFrame` scroll spy. |
 | **`MobileStickyHeader`** | Mobile/Tablet (`< lg`) | Sticky bar with brand mark, `01`–`05` scroll-spy links, quick links, theme toggle, and `2px` linear scroll-progress indicator. |
-| **`ThemeToggle`** | Desktop (`icon + DARK/LIGHT`), Mobile (`icon-only`) | Compact bracketed button syncing `document.documentElement.classList.toggle('dark')` and `localStorage['krit-theme']`. |
-| **`BackToTopButton`** | Desktop fixed telemetry (`↑ TOP · XX%`, scroll reveal `> 40px`), Mobile footer inline (`↑ TOP`) | Compact bracketed button performing smooth scroll to top. |
+| **`ThemeToggle`** | Desktop (`Button utility sm`), Mobile (`Button utility icon`) | Synchronized bracketed button using `useSyncExternalStore` to toggle `document.documentElement.classList` and `localStorage['krit-theme']`. |
+| **`BackToTopTelemetry`** | Desktop fixed telemetry (`↑ TOP · XX%`, scroll reveal `> 40px`), Mobile footer inline (`↑ TOP`) | `Button` (`utility`, `sm`, `muted`) performing smooth scroll to top. |
 | **`InquiryForm`** | Idle, Submitting / Logged (`INQUIRY LOGGED — THANK YOU`) | Structured Neo-Swiss form card with uppercase mono labels, `2px` sharp hairline inputs, primary bracket submit, and accessible `role="status"` feedback. |
 | **`PortraitFrame`** | Portfolio (`h-56`, `rounded-none`), CV (`aspect-square max-w-[200px]`, `grayscale`) | `surface-container-low` container with `1px` `outline-variant` border and `4px` matting. |
 
