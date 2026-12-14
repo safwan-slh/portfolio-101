@@ -13,11 +13,11 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
   return (
     <article
       onClick={() => onSelect(project)}
-      className="bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full cursor-pointer"
+      className="group bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change rounded-sm p-gutter-md sm:p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full cursor-pointer"
     >
       <div className="flex flex-col gap-gutter-md">
         <header className="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
-          <div>
+          <div className="min-w-0">
             <span className="font-mono text-label-md text-on-surface-variant uppercase block mb-gutter-xs">
               {project.eyebrow}
             </span>
@@ -41,8 +41,8 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         </div>
       </div>
 
-      <footer className="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t border-outline-variant">
-        <span className="font-mono text-mono-sm text-on-surface tabular-nums">
+      <footer className="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+        <span className="font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">
           {project.metric}
         </span>
 
@@ -52,9 +52,9 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             e.stopPropagation();
             onSelect(project);
           }}
-          className="group relative inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface font-mono text-label-md text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring shrink-0"
+          className="group/btn relative inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface font-mono text-label-md uppercase text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring shrink-0"
         >
-          <CornerBrackets size="sm" tone="outline" />
+          <CornerBrackets size="sm" tone="outline" hoverPrimary />
           <span>{project.actionLabel}</span>
           <ArrowUpRight
             className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

@@ -93,7 +93,7 @@ export function PortfolioShell({ children }: PortfolioShellProps) {
   const scrollPercent = Math.round(scrollProgress * 100);
 
   return (
-    <div className="min-h-screen flex flex-col relative">
+    <div className="min-h-screen flex flex-col relative overflow-x-clip">
       <QuickLinks links={QUICK_LINKS} />
 
       <CurvedArcNav

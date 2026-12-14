@@ -22,11 +22,11 @@ export function PortfolioFooter({ meta, onScrollToTop }: PortfolioFooterProps) {
         <button
           type="button"
           onClick={onScrollToTop}
-          className="lg:hidden relative inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface font-mono text-label-sm text-on-surface-variant uppercase hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring"
+          className="group lg:hidden relative inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface font-mono text-label-sm text-on-surface-variant uppercase hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring"
         >
-          <CornerBrackets size="sm" tone="outline" />
+          <CornerBrackets size="sm" tone="outline" hoverPrimary />
           <ArrowUp
-            className="w-3.5 h-3.5"
+            className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"
             strokeWidth={1.75}
             aria-hidden="true"
           />

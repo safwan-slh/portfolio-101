@@ -1,6 +1,7 @@
 interface CornerBracketsProps {
   size?: "sm" | "md" | "lg";
   tone?: "outline" | "primary";
+  hoverPrimary?: boolean;
 }
 
 const SIZE_MAP = {
@@ -17,26 +18,30 @@ const TONE_MAP = {
 export function CornerBrackets({
   size = "sm",
   tone = "outline",
+  hoverPrimary = false,
 }: CornerBracketsProps) {
   const sizeClass = SIZE_MAP[size];
   const toneClass = TONE_MAP[tone];
+  const hoverClass = hoverPrimary
+    ? "transition-colors duration-state-change ease-state-change group-hover:border-primary"
+    : "";
 
   return (
     <>
       <span
-        className={`absolute top-0 left-0 ${sizeClass} border-t border-l ${toneClass} pointer-events-none`}
+        className={`absolute top-0 left-0 ${sizeClass} border-t border-l ${toneClass} ${hoverClass} pointer-events-none`}
         aria-hidden="true"
       />
       <span
-        className={`absolute top-0 right-0 ${sizeClass} border-t border-r ${toneClass} pointer-events-none`}
+        className={`absolute top-0 right-0 ${sizeClass} border-t border-r ${toneClass} ${hoverClass} pointer-events-none`}
         aria-hidden="true"
       />
       <span
-        className={`absolute bottom-0 left-0 ${sizeClass} border-b border-l ${toneClass} pointer-events-none`}
+        className={`absolute bottom-0 left-0 ${sizeClass} border-b border-l ${toneClass} ${hoverClass} pointer-events-none`}
         aria-hidden="true"
       />
       <span
-        className={`absolute bottom-0 right-0 ${sizeClass} border-b border-r ${toneClass} pointer-events-none`}
+        className={`absolute bottom-0 right-0 ${sizeClass} border-b border-r ${toneClass} ${hoverClass} pointer-events-none`}
         aria-hidden="true"
       />
     </>

@@ -54,10 +54,14 @@ export function ThemeToggle({ variant = "desktop" }: ThemeToggleProps) {
         type="button"
         onClick={handleToggle}
         aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-        className="relative inline-flex items-center justify-center p-1.5 bg-surface text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring"
+        className="group relative inline-flex items-center justify-center p-1.5 bg-surface text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring shrink-0"
       >
-        <CornerBrackets size="sm" tone="outline" />
-        <Icon className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+        <CornerBrackets size="sm" tone="outline" hoverPrimary />
+        <Icon
+          className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover:scale-105"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
       </button>
     );
   }
@@ -67,10 +71,14 @@ export function ThemeToggle({ variant = "desktop" }: ThemeToggleProps) {
       type="button"
       onClick={handleToggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="relative inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface font-mono text-label-sm text-on-surface uppercase hover:bg-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring"
+      className="group relative inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface font-mono text-label-sm text-on-surface uppercase hover:bg-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring shrink-0"
     >
-      <CornerBrackets size="sm" tone="outline" />
-      <Icon className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+      <CornerBrackets size="sm" tone="outline" hoverPrimary />
+      <Icon
+        className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover:scale-105"
+        strokeWidth={1.75}
+        aria-hidden="true"
+      />
       <span>{isDark ? "LIGHT" : "DARK"}</span>
     </button>
   );

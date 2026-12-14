@@ -2,7 +2,11 @@
 
 import { useCallback, useState } from "react";
 import type { ProjectCaseStudy, ProjectId, SectionHeadingMeta } from "@/data";
-import { CrosshairMarker, SectionHeader } from "@/components/ui";
+import {
+  CrosshairMarker,
+  SectionHeader,
+  SectionSeamCrosshairs,
+} from "@/components/ui";
 import { ProjectCard } from "./ProjectCard";
 import { CaseStudyModal } from "./CaseStudyModal";
 
@@ -45,9 +49,9 @@ export function ProjectsSection({ header, projects }: ProjectsSectionProps) {
     <section
       id="projects"
       data-section-number="02"
-      className="relative z-10 border-b border-outline-variant px-gutter-lg md:px-gutter-xl py-section"
+      className="relative z-10 border-b border-outline-variant px-gutter-lg md:px-gutter-xl py-12 md:py-section"
     >
-      <CrosshairMarker className="hidden lg:block absolute -left-2 -bottom-2 z-20" />
+      <SectionSeamCrosshairs />
 
       <SectionHeader
         eyebrow={header.eyebrow}

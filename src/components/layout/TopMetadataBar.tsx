@@ -1,5 +1,5 @@
 import type { SiteMeta } from "@/data";
-import { CrosshairMarker, StatusDot } from "@/components/ui";
+import { SectionSeamCrosshairs, StatusDot } from "@/components/ui";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface TopMetadataBarProps {
@@ -9,7 +9,7 @@ interface TopMetadataBarProps {
 export function TopMetadataBar({ meta }: TopMetadataBarProps) {
   return (
     <div className="hidden md:grid grid-cols-3 items-center border-b border-outline-variant px-gutter-xl py-gutter-md relative z-10">
-      <CrosshairMarker className="hidden lg:block absolute -left-2 -bottom-2" />
+      <SectionSeamCrosshairs />
 
       <div className="flex items-center gap-gutter-sm">
         <StatusDot variant="active" ariaLabel={meta.availabilityAriaLabel} />

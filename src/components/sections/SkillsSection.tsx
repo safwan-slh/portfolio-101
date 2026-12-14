@@ -1,5 +1,5 @@
 import type { SectionHeadingMeta, SkillCategory } from "@/data";
-import { CrosshairMarker, SectionHeader, TechBadge } from "@/components/ui";
+import { SectionHeader, SectionSeamCrosshairs, TechBadge } from "@/components/ui";
 
 interface SkillsSectionProps {
   header: SectionHeadingMeta;
@@ -11,9 +11,9 @@ export function SkillsSection({ header, categories }: SkillsSectionProps) {
     <section
       id="skills"
       data-section-number="03"
-      className="relative z-10 border-b border-outline-variant px-gutter-lg md:px-gutter-xl py-section"
+      className="relative z-10 border-b border-outline-variant px-gutter-lg md:px-gutter-xl py-12 md:py-section"
     >
-      <CrosshairMarker className="hidden lg:block absolute -left-2 -bottom-2 z-20" />
+      <SectionSeamCrosshairs />
 
       <SectionHeader
         eyebrow={header.eyebrow}

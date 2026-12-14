@@ -1,5 +1,5 @@
 import type { ExperienceItem, SectionHeadingMeta } from "@/data";
-import { CrosshairMarker, SectionHeader, StatusDot } from "@/components/ui";
+import { SectionHeader, SectionSeamCrosshairs, StatusDot } from "@/components/ui";
 
 interface ExperienceSectionProps {
   header: SectionHeadingMeta;
@@ -11,9 +11,9 @@ export function ExperienceSection({ header, items }: ExperienceSectionProps) {
     <section
       id="experience"
       data-section-number="04"
-      className="relative z-10 border-b border-outline-variant px-gutter-lg md:px-gutter-xl py-section"
+      className="relative z-10 border-b border-outline-variant px-gutter-lg md:px-gutter-xl py-12 md:py-section"
     >
-      <CrosshairMarker className="hidden lg:block absolute -left-2 -bottom-2 z-20" />
+      <SectionSeamCrosshairs />
 
       <SectionHeader
         eyebrow={header.eyebrow}

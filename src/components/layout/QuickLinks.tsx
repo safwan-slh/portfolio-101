@@ -14,7 +14,15 @@ export function QuickLinks({ links }: QuickLinksProps) {
     >
       {links.map((item) => {
         const className =
-          "inline-flex items-center gap-gutter-xs font-mono text-label-sm text-on-surface-variant hover:text-on-surface uppercase hover:underline underline-offset-4 transition-colors duration-state-change ease-state-change swiss-focus-ring";
+          "group inline-flex items-center gap-gutter-xs font-mono text-label-sm text-on-surface-variant hover:text-on-surface uppercase hover:underline underline-offset-4 transition-colors duration-state-change ease-state-change swiss-focus-ring";
+
+        const icon = (
+          <ArrowUpRight
+            className="w-3.5 h-3.5 shrink-0 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
+        );
 
         if (item.external) {
           return (
@@ -26,11 +34,7 @@ export function QuickLinks({ links }: QuickLinksProps) {
               className={className}
             >
               <span>{item.label}</span>
-              <ArrowUpRight
-                className="w-3.5 h-3.5 shrink-0"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
+              {icon}
             </a>
           );
         }
@@ -38,11 +42,7 @@ export function QuickLinks({ links }: QuickLinksProps) {
         return (
           <Link key={item.label} href={item.href} className={className}>
             <span>{item.label}</span>
-            <ArrowUpRight
-              className="w-3.5 h-3.5 shrink-0"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
+            {icon}
           </Link>
         );
       })}

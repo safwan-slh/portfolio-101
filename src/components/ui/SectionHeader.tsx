@@ -14,8 +14,10 @@ export function SectionHeader({
   if (!description) {
     return (
       <div
-        className={`flex flex-col gap-gutter-sm pb-gutter-xl mb-gutter-xl ${
-          withBottomDivider ? "border-b border-outline-variant" : ""
+        className={`flex flex-col gap-gutter-sm ${
+          withBottomDivider
+            ? "pb-gutter-lg mb-gutter-lg md:pb-gutter-xl md:mb-gutter-xl border-b border-outline-variant"
+            : "pb-gutter-md mb-gutter-md md:pb-gutter-xl md:mb-gutter-xl"
         }`}
       >
         <span className="font-mono text-label-md text-on-surface-variant uppercase tabular-nums">
@@ -30,8 +32,10 @@ export function SectionHeader({
 
   return (
     <div
-      className={`flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-xl mb-gutter-xl ${
-        withBottomDivider ? "border-b border-outline-variant" : ""
+      className={`flex flex-col md:flex-row md:items-end justify-between gap-gutter-md ${
+        withBottomDivider
+          ? "pb-gutter-lg mb-gutter-lg md:pb-gutter-xl md:mb-gutter-xl border-b border-outline-variant"
+          : "pb-gutter-md mb-gutter-md md:pb-gutter-xl md:mb-gutter-xl"
       }`}
     >
       <div className="flex flex-col gap-gutter-sm">

@@ -4,7 +4,11 @@ import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { AboutContactContent } from "@/data";
-import { CornerBrackets, CrosshairMarker, SectionHeader } from "@/components/ui";
+import {
+  CornerBrackets,
+  SectionHeader,
+  SectionSeamCrosshairs,
+} from "@/components/ui";
 
 interface AboutContactSectionProps {
   content: AboutContactContent;
@@ -32,15 +36,17 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
     <section
       id="about"
       data-section-number="05"
-      className="relative z-10 px-gutter-lg md:px-gutter-xl py-section overflow-hidden"
+      className="relative z-10 px-gutter-lg md:px-gutter-xl py-12 md:py-section"
     >
-      <CrosshairMarker className="hidden lg:block absolute -left-2 -bottom-2 z-20" />
+      <SectionSeamCrosshairs />
 
-      {/* Subtle Dashed Geometric Circle Guide */}
+      {/* Subtle Dashed Geometric Circle Guide (Mobile, Tablet & Desktop) */}
       <div
-        className="hidden md:block absolute -right-24 -bottom-24 w-80 h-80 rounded-full border border-dashed border-outline-variant/75 pointer-events-none"
+        className="absolute inset-0 overflow-hidden pointer-events-none"
         aria-hidden="true"
-      />
+      >
+        <div className="absolute -right-16 -bottom-16 w-56 h-56 md:-right-24 md:-bottom-24 md:w-80 md:h-80 rounded-full border border-dashed border-outline-variant/75" />
+      </div>
 
       <SectionHeader
         eyebrow={content.header.eyebrow}
@@ -58,7 +64,7 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
                 alt={content.portrait.alt}
                 width={420}
                 height={448}
-                className="w-full h-56 object-cover rounded-none"
+                className="w-full aspect-[4/4.2] sm:aspect-auto sm:h-56 object-cover object-top rounded-none"
               />
             </div>
 
@@ -81,10 +87,12 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="w-full flex items-center justify-between px-gutter-md py-gutter-sm border border-outline-variant bg-surface-container-low text-on-surface transition-colors duration-state-change ease-state-change hover:bg-inverse-surface hover:text-inverse-on-surface text-left cursor-pointer swiss-focus-ring"
+              className="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm border border-outline-variant bg-surface-container-low text-on-surface transition-colors duration-state-change ease-state-change hover:bg-inverse-surface hover:text-inverse-on-surface hover:border-inverse-surface text-left cursor-pointer swiss-focus-ring"
             >
-              <span className="font-mono text-label-md">{content.email}</span>
-              <span className="font-mono text-label-sm uppercase">
+              <span className="font-mono text-label-md truncate">
+                {content.email}
+              </span>
+              <span className="font-mono text-label-sm uppercase shrink-0">
                 {copied ? content.copiedEmailLabel : content.copyEmailLabel}
               </span>
             </button>
@@ -95,11 +103,11 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
                 href={channel.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-between px-gutter-md py-gutter-sm border border-outline-variant bg-surface text-on-surface transition-colors duration-state-change ease-state-change hover:bg-inverse-surface hover:text-inverse-on-surface swiss-focus-ring"
+                className="group w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm border border-outline-variant bg-surface text-on-surface transition-colors duration-state-change ease-state-change hover:bg-inverse-surface hover:text-inverse-on-surface hover:border-inverse-surface swiss-focus-ring"
               >
                 <span className="font-mono text-label-md">{channel.label}</span>
                 <ArrowUpRight
-                  className="w-4 h-4 shrink-0"
+                  className="w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
@@ -109,8 +117,8 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
         </div>
 
         {/* Right: Direct Message Form */}
-        <div className="lg:col-span-6 bg-surface-container-low border border-outline-variant rounded-sm p-gutter-lg">
-          <div className="border-b border-outline-variant pb-gutter-md mb-gutter-lg flex items-center justify-between gap-gutter-sm">
+        <div className="lg:col-span-6 bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md sm:p-gutter-lg">
+          <div className="border-b border-outline-variant pb-gutter-md mb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-sm">
             <h3 className="font-title text-title-lg text-on-surface">
               {content.form.title}
             </h3>
@@ -133,7 +141,7 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
                 type="text"
                 required
                 placeholder={content.form.namePlaceholder}
-                className="w-full bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-0 transition-colors duration-state-change ease-state-change"
+                className="w-full bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-lg sm:text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-0 transition-colors duration-state-change ease-state-change"
               />
             </div>
 
@@ -150,7 +158,7 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
                 type="email"
                 required
                 placeholder={content.form.emailPlaceholder}
-                className="w-full bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-0 transition-colors duration-state-change ease-state-change"
+                className="w-full bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-lg sm:text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-0 transition-colors duration-state-change ease-state-change"
               />
             </div>
 
@@ -167,7 +175,7 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
                 rows={3}
                 required
                 placeholder={content.form.messagePlaceholder}
-                className="w-full bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-0 transition-colors duration-state-change ease-state-change"
+                className="w-full bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-lg sm:text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-0 transition-colors duration-state-change ease-state-change"
               />
             </div>
 
@@ -181,7 +189,7 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
                   {content.form.submitLabel}
                 </span>
                 <ArrowUpRight
-                  className="w-4 h-4 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />

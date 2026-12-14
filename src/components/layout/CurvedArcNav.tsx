@@ -96,10 +96,10 @@ export function CurvedArcNav({
                 className="group flex items-center gap-gutter-sm cursor-pointer swiss-focus-ring"
               >
                 <span
-                  className={`w-2 h-2 rounded-full transition-transform duration-nav-track ease-nav-track shrink-0 ${
+                  className={`w-2 h-2 rounded-full transition-[transform,background-color] duration-nav-track ease-nav-track shrink-0 ${
                     isMatch
                       ? "bg-primary scale-125"
-                      : "bg-outline-variant scale-75"
+                      : "bg-outline-variant scale-75 group-hover:scale-100 group-hover:bg-outline"
                   }`}
                   aria-hidden="true"
                 />

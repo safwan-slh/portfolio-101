@@ -35,15 +35,18 @@ export function MobileStickyHeader({
           e.preventDefault();
           onNavigate("hero");
         }}
-        className="inline-flex items-center gap-gutter-xs shrink-0 swiss-focus-ring"
+        className="inline-flex items-center gap-gutter-xs shrink-0 hover:opacity-75 transition-opacity duration-state-change ease-state-change swiss-focus-ring"
       >
-        <span className="w-2.5 h-2.5 bg-primary inline-block" aria-hidden="true" />
-        <span className="font-mono text-label-md text-on-surface uppercase">
+        <span
+          className="w-2.5 h-2.5 bg-primary inline-block shrink-0"
+          aria-hidden="true"
+        />
+        <span className="font-mono text-label-md text-on-surface uppercase whitespace-nowrap">
           {brand}
         </span>
       </a>
 
-      <div className="flex items-center gap-gutter-sm sm:gap-gutter-md">
+      <div className="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
         <nav
           aria-label="Mobile section navigation"
           className="flex items-center gap-gutter-xs sm:gap-gutter-sm"
@@ -59,10 +62,10 @@ export function MobileStickyHeader({
                   e.preventDefault();
                   onNavigate(section.id);
                 }}
-                className={`font-mono text-label-md tabular-nums transition-colors duration-state-change ease-state-change swiss-focus-ring ${
+                className={`py-0.5 font-mono text-label-md tabular-nums transition-colors duration-state-change ease-state-change swiss-focus-ring ${
                   isMatch
                     ? "text-on-surface underline underline-offset-4"
-                    : "text-on-surface-variant hover:text-on-surface"
+                    : "text-on-surface-variant hover:text-on-surface hover:underline underline-offset-4"
                 }`}
               >
                 {section.number}
@@ -71,12 +74,15 @@ export function MobileStickyHeader({
           })}
         </nav>
 
-        <span className="w-px h-3 bg-outline-variant" aria-hidden="true" />
+        <span
+          className="w-px h-3 bg-outline-variant shrink-0"
+          aria-hidden="true"
+        />
 
-        <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+        <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
           {quickLinks.map((item) => {
             const className =
-              "font-mono text-label-sm text-on-surface uppercase hover:underline underline-offset-4 swiss-focus-ring";
+              "py-0.5 font-mono text-label-sm text-on-surface-variant hover:text-on-surface uppercase hover:underline underline-offset-4 transition-colors duration-state-change ease-state-change swiss-focus-ring";
             if (item.external) {
               return (
                 <a
