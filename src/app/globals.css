@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+/* Class-based dark mode matching DESIGN.md (`class="dark"` on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+ * NEO-SWISS FULLSTACK PORTFOLIO — COLOR TOKENS (Light Default / Dark Override)
+ * Flat architectural discipline: no grain/noise textures, no backdrop-blur.
+ * ============================================================================ */
+:root {
+  --primary: #000000;
+  --on-primary: #ffffff;
+  --primary-container: #1c1b1b;
+  --on-primary-container: #858383;
+
+  --secondary: #5f5e5e;
+  --on-secondary: #ffffff;
+  --secondary-container: #e5e2e1;
+  --on-secondary-container: #656464;
+
+  --tertiary: #000000;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #1c1b1a;
+  --on-tertiary-container: #868381;
+
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+
+  --background: #fdf8f8;
+  --on-background: #1c1b1b;
+  --surface: #fdf8f8;
+  --surface-dim: #ddd9d8;
+  --surface-bright: #fdf8f8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f7f3f2;
+  --surface-container: #f1edec;
+  --surface-container-high: #ebe7e6;
+  --surface-container-highest: #e5e2e1;
+  --on-surface: #1c1b1b;
+  --surface-variant: #e0e3e3;
+  --on-surface-variant: #444748;
+
+  --outline: #747878;
+  --outline-variant: #c4c7c7;
+
+  --inverse-surface: #313030;
+  --inverse-on-surface: #f4f0ef;
+  --inverse-primary: #c8c6c5;
+
+  --scrim: rgba(0, 0, 0, 0.6);
+}
+
+.dark {
+  --primary: #c8c6c5;
+  --on-primary: #313030;
+  --primary-container: #141414;
+  --on-primary-container: #807e7e;
+
+  --secondary: #c9c6c5;
+  --on-secondary: #313030;
+  --secondary-container: #474646;
+  --on-secondary-container: #b7b4b4;
+
+  --tertiary: #cac6c4;
+  --on-tertiary: #32302f;
+  --tertiary-container: #151413;
+  --on-tertiary-container: #817e7c;
+
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+
+  --background: #141313;
+  --on-background: #e5e2e1;
+  --surface: #141313;
+  --surface-dim: #141313;
+  --surface-bright: #3a3939;
+  --surface-container-lowest: #0e0e0e;
+  --surface-container-low: #1c1b1b;
+  --surface-container: #201f1f;
+  --surface-container-high: #2b2a2a;
+  --surface-container-highest: #353434;
+  --on-surface: #e5e2e1;
+  --surface-variant: #444748;
+  --on-surface-variant: #c4c7c7;
+
+  --outline: #8e9192;
+  --outline-variant: #444748;
+
+  --inverse-surface: #e5e2e1;
+  --inverse-on-surface: #313030;
+  --inverse-primary: #5f5e5e;
+
+  --scrim: rgba(14, 14, 14, 0.8);
+}
+
+/* ============================================================================
+ * TAILWIND v4 THEME MAPPING
+ * ============================================================================ */
+@theme inline {
+  /* Auto-adaptive semantic color tokens (switch automatically with .dark) */
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+
+  --color-background: var(--background);
+  --color-on-background: var(--on-background);
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-surface-variant: var(--surface-variant);
+  --color-on-surface-variant: var(--on-surface-variant);
+
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-inverse-primary: var(--inverse-primary);
+  --color-scrim: var(--scrim);
+
+  /* Explicit Light / Dark palette tokens (1:1 parity with DESIGN.md) */
+  --color-light-primary: #000000;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #1c1b1b;
+  --color-light-on-primary-container: #858383;
+  --color-light-secondary: #5f5e5e;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #e5e2e1;
+  --color-light-on-secondary-container: #656464;
+  --color-light-tertiary: #000000;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #1c1b1a;
+  --color-light-on-tertiary-container: #868381;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #fdf8f8;
+  --color-light-on-background: #1c1b1b;
+  --color-light-surface: #fdf8f8;
+  --color-light-surface-dim: #ddd9d8;
+  --color-light-surface-bright: #fdf8f8;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f7f3f2;
+  --color-light-surface-container: #f1edec;
+  --color-light-surface-container-high: #ebe7e6;
+  --color-light-surface-container-highest: #e5e2e1;
+  --color-light-on-surface: #1c1b1b;
+  --color-light-surface-variant: #e0e3e3;
+  --color-light-on-surface-variant: #444748;
+  --color-light-outline: #747878;
+  --color-light-outline-variant: #c4c7c7;
+  --color-light-inverse-surface: #313030;
+  --color-light-inverse-on-surface: #f4f0ef;
+  --color-light-inverse-primary: #c8c6c5;
+
+  --color-dark-primary: #c8c6c5;
+  --color-dark-on-primary: #313030;
+  --color-dark-primary-container: #141414;
+  --color-dark-on-primary-container: #807e7e;
+  --color-dark-secondary: #c9c6c5;
+  --color-dark-on-secondary: #313030;
+  --color-dark-secondary-container: #474646;
+  --color-dark-on-secondary-container: #b7b4b4;
+  --color-dark-tertiary: #cac6c4;
+  --color-dark-on-tertiary: #32302f;
+  --color-dark-tertiary-container: #151413;
+  --color-dark-on-tertiary-container: #817e7c;
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000a;
+  --color-dark-on-error-container: #ffdad6;
+  --color-dark-background: #141313;
+  --color-dark-on-background: #e5e2e1;
+  --color-dark-surface: #141313;
+  --color-dark-surface-dim: #141313;
+  --color-dark-surface-bright: #3a3939;
+  --color-dark-surface-container-lowest: #0e0e0e;
+  --color-dark-surface-container-low: #1c1b1b;
+  --color-dark-surface-container: #201f1f;
+  --color-dark-surface-container-high: #2b2a2a;
+  --color-dark-surface-container-highest: #353434;
+  --color-dark-on-surface: #e5e2e1;
+  --color-dark-surface-variant: #444748;
+  --color-dark-on-surface-variant: #c4c7c7;
+  --color-dark-outline: #8e9192;
+  --color-dark-outline-variant: #444748;
+  --color-dark-inverse-surface: #e5e2e1;
+  --color-dark-inverse-on-surface: #313030;
+  --color-dark-inverse-primary: #5f5e5e;
+
+  /* Font Families */
+  --font-display: var(--font-afacad-flux), sans-serif;
+  --font-headline: var(--font-afacad-flux), sans-serif;
+  --font-title: var(--font-instrument-sans), sans-serif;
+  --font-body: var(--font-instrument-sans), sans-serif;
+  --font-label: var(--font-spline-sans-mono), monospace;
+  --font-mono: var(--font-spline-sans-mono), monospace;
+
+  /* Typography Scale */
+  --text-display-lg: 64px;
+  --text-display-lg--line-height: 68px;
+  --text-display-lg--letter-spacing: -1.5px;
+  --text-display-lg--font-weight: 600;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.75px;
+  --text-display-lg-mobile--font-weight: 600;
+
+  --text-display-md: 48px;
+  --text-display-md--line-height: 52px;
+  --text-display-md--letter-spacing: -1px;
+  --text-display-md--font-weight: 600;
+
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 32px;
+  --text-display-md-mobile--letter-spacing: -0.5px;
+  --text-display-md-mobile--font-weight: 600;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 500;
+
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 30px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 500;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: -0.2px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.8px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.6px;
+  --text-label-sm--font-weight: 400;
+
+  --text-mono-lg: 28px;
+  --text-mono-lg--line-height: 32px;
+  --text-mono-lg--letter-spacing: -0.5px;
+  --text-mono-lg--font-weight: 600;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 18px;
+  --text-mono-sm--letter-spacing: 0.4px;
+  --text-mono-sm--font-weight: 400;
+
+  /* Spacing Scale (8px base, 4px half-step) */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-page-margin: 32px;
+  --spacing-section: 64px;
+
+  /* Border Radius Scale */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-full: 9999px;
+
+  /* Motion Timing Functions */
+  --ease-state-change: ease-out;
+  --ease-nav-track: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ============================================================================
+ * MOTION DURATION UTILITIES
+ * ============================================================================ */
+@utility duration-state-change {
+  transition-duration: 120ms;
+}
+
+@utility duration-nav-track {
+  transition-duration: 240ms;
+}
+
+@utility duration-surface-enter {
+  transition-duration: 300ms;
+}
+
+/* ============================================================================
+ * ARCHITECTURAL & SWISS GRID UTILITIES
+ * ============================================================================ */
+@utility writing-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@utility swiss-hairline-b {
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+@utility swiss-hairline-t {
+  border-top: 1px solid var(--outline-variant);
+}
+
+@utility swiss-hairline-l {
+  border-left: 1px solid var(--outline-variant);
+}
+
+@utility swiss-hairline-r {
+  border-right: 1px solid var(--outline-variant);
+}
+
+@utility swiss-focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================================
+ * BASE ELEMENT & ICON STYLES
+ * ============================================================================ */
+@layer base {
+  html {
+    background-color: var(--surface);
+    color: var(--on-surface);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}

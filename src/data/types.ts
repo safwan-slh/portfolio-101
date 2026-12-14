@@ -1,0 +1,117 @@
+export type SectionId = "hero" | "projects" | "skills" | "experience" | "about";
+
+export type ProjectId = "chronos" | "kinetix" | "aether" | "vektor";
+
+export interface NavSectionItem {
+  id: SectionId;
+  number: string;
+  label: string;
+}
+
+export interface QuickLinkItem {
+  label: string;
+  shortLabel: string;
+  href: string;
+  external: boolean;
+}
+
+export interface SiteMeta {
+  brand: string;
+  availabilityLabel: string;
+  availabilityAriaLabel: string;
+  editionLabel: string;
+  copyright: string;
+  footerRights: string;
+  footerTitle: string;
+}
+
+export interface HeroContent {
+  eyebrow: string;
+  location: string;
+  headlineLines: [string, string];
+  brandPrefix: string;
+  introText: string;
+  primaryCta: {
+    label: string;
+    href: string;
+  };
+  secondaryCta: {
+    label: string;
+    href: string;
+  };
+  roleLine: string;
+  engineerLine: string;
+  yearTag: string;
+  uptimeTag: string;
+}
+
+export interface SectionHeadingMeta {
+  eyebrow: string;
+  title: string;
+  description?: string;
+}
+
+export interface ProjectCaseStudy {
+  id: ProjectId;
+  eyebrow: string;
+  year: string;
+  title: string;
+  summary: string;
+  role: string;
+  metric: string;
+  actionLabel: string;
+  stack: string[];
+  problem: string;
+  architecture: string;
+  outcome: string;
+  repoUrl: string;
+}
+
+export interface SkillCategory {
+  index: string;
+  title: string;
+  skills: string[];
+  experienceTier: string;
+}
+
+export interface ExperienceItem {
+  period: string;
+  title: string;
+  organization: string;
+  summary: string;
+  location: string;
+  status: "current" | "past" | "education";
+  highlights?: string[];
+}
+
+export interface DirectChannelLink {
+  label: string;
+  href: string;
+}
+
+export interface AboutContactContent {
+  header: SectionHeadingMeta;
+  portrait: {
+    src: string;
+    alt: string;
+  };
+  bioLead: string;
+  bioSecondary: string;
+  directChannelsHeading: string;
+  email: string;
+  copyEmailLabel: string;
+  copiedEmailLabel: string;
+  externalChannels: DirectChannelLink[];
+  form: {
+    title: string;
+    responseSla: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    submitLabel: string;
+    feedbackMessage: string;
+  };
+}

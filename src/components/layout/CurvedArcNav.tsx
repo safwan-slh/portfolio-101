@@ -1,0 +1,131 @@
+"use client";
+
+import type { NavSectionItem, SectionId } from "@/data";
+
+const ARC_TOTAL_LENGTH = 432;
+
+const ARC_SLOTS: Record<number, { x: number; y: number }> = {
+  [-1]: { x: 68, y: 122 },
+  [0]: { x: 88, y: 214 },
+  [1]: { x: 68, y: 306 },
+  [2]: { x: 20, y: 382 },
+};
+
+interface CurvedArcNavProps {
+  sections: NavSectionItem[];
+  activeSection: SectionId;
+  scrollProgress: number;
+  onNavigate: (id: SectionId) => void;
+}
+
+export function CurvedArcNav({
+  sections,
+  activeSection,
+  scrollProgress,
+  onNavigate,
+}: CurvedArcNavProps) {
+  const activeIdx = Math.max(
+    0,
+    sections.findIndex((section) => section.id === activeSection),
+  );
+  const dashOffset = ARC_TOTAL_LENGTH * (1 - scrollProgress);
+
+  return (
+    <nav
+      aria-label="Section navigation"
+      className="hidden lg:block fixed left-0 top-1/2 -translate-y-1/2 w-56 h-[460px] z-30 pointer-events-none"
+    >
+      {/* Geometric Circular Arc Backdrop + Scroll Progress Stroke */}
+      <svg
+        className="absolute left-0 top-0 w-48 h-full text-outline-variant"
+        viewBox="0 0 192 460"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="-136" cy="230" r="230" stroke="currentColor" strokeWidth="1" />
+        <path
+          d="M 0 44.52 A 230 230 0 0 1 0 415.48"
+          className="text-outline"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="butt"
+          style={{
+            strokeDasharray: ARC_TOTAL_LENGTH,
+            strokeDashoffset: dashOffset,
+          }}
+        />
+      </svg>
+
+      <ul className="relative w-full h-full">
+        {sections.map((section, itemIdx) => {
+          const diff = itemIdx - activeIdx;
+          const isMatch = diff === 0;
+
+          let coords: { x: number; y: number };
+          let isVisible = true;
+
+          if (diff < -1) {
+            coords = { x: 20, y: 46 };
+            isVisible = false;
+          } else if (diff > 2) {
+            coords = { x: -28, y: 430 };
+            isVisible = false;
+          } else {
+            coords = ARC_SLOTS[diff] ?? { x: 88, y: 214 };
+          }
+
+          return (
+            <li
+              key={section.id}
+              className={`absolute left-0 top-0 transition-[transform,opacity] duration-surface-enter ease-surface-enter ${
+                isVisible
+                  ? "opacity-100 pointer-events-auto"
+                  : "opacity-0 pointer-events-none"
+              }`}
+              style={{
+                transform: `translate3d(${coords.x}px, ${coords.y}px, 0)`,
+              }}
+            >
+              <a
+                href={`#${section.id}`}
+                aria-current={isMatch ? "location" : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(section.id);
+                }}
+                className="group flex items-center gap-gutter-sm cursor-pointer swiss-focus-ring"
+              >
+                <span
+                  className={`w-2 h-2 rounded-full transition-transform duration-nav-track ease-nav-track shrink-0 ${
+                    isMatch
+                      ? "bg-primary scale-125"
+                      : "bg-outline-variant scale-75"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span
+                  className={`font-mono text-mono-lg tabular-nums transition-colors duration-nav-track ease-nav-track ${
+                    isMatch
+                      ? "text-on-surface"
+                      : "text-outline group-hover:text-on-surface"
+                  }`}
+                >
+                  {section.number}
+                </span>
+                <span
+                  className={`font-mono text-label-sm uppercase ${
+                    isMatch
+                      ? "text-on-surface underline underline-offset-4"
+                      : "hidden group-hover:inline-block text-on-surface-variant"
+                  }`}
+                >
+                  {section.label}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

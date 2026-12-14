@@ -1,0 +1,68 @@
+"use client";
+
+import { ArrowUpRight } from "lucide-react";
+import type { ProjectCaseStudy } from "@/data";
+import { CornerBrackets, TechBadge } from "@/components/ui";
+
+interface ProjectCardProps {
+  project: ProjectCaseStudy;
+  onSelect: (project: ProjectCaseStudy) => void;
+}
+
+export function ProjectCard({ project, onSelect }: ProjectCardProps) {
+  return (
+    <article
+      onClick={() => onSelect(project)}
+      className="bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full cursor-pointer"
+    >
+      <div className="flex flex-col gap-gutter-md">
+        <header className="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <div>
+            <span className="font-mono text-label-md text-on-surface-variant uppercase block mb-gutter-xs">
+              {project.eyebrow}
+            </span>
+            <h3 className="font-title text-title-lg text-on-surface">
+              {project.title}
+            </h3>
+          </div>
+          <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">
+            {project.year}
+          </span>
+        </header>
+
+        <p className="font-body text-body-md text-on-surface-variant text-pretty">
+          {project.summary}
+        </p>
+
+        <div className="flex flex-wrap gap-gutter-xs">
+          {project.stack.map((tech) => (
+            <TechBadge key={tech} label={tech} variant="project" />
+          ))}
+        </div>
+      </div>
+
+      <footer className="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+        <span className="font-mono text-mono-sm text-on-surface tabular-nums">
+          {project.metric}
+        </span>
+
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelect(project);
+          }}
+          className="group relative inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface font-mono text-label-md text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring shrink-0"
+        >
+          <CornerBrackets size="sm" tone="outline" />
+          <span>{project.actionLabel}</span>
+          <ArrowUpRight
+            className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
+        </button>
+      </footer>
+    </article>
+  );
+}

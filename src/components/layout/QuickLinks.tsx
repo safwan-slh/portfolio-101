@@ -1,0 +1,51 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import type { QuickLinkItem } from "@/data";
+
+interface QuickLinksProps {
+  links: QuickLinkItem[];
+}
+
+export function QuickLinks({ links }: QuickLinksProps) {
+  return (
+    <div
+      aria-label="Quick links"
+      className="hidden lg:flex fixed left-gutter-lg top-gutter-lg z-30 flex-col items-start gap-gutter-xs"
+    >
+      {links.map((item) => {
+        const className =
+          "inline-flex items-center gap-gutter-xs font-mono text-label-sm text-on-surface-variant hover:text-on-surface uppercase hover:underline underline-offset-4 transition-colors duration-state-change ease-state-change swiss-focus-ring";
+
+        if (item.external) {
+          return (
+            <a
+              key={item.label}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={className}
+            >
+              <span>{item.label}</span>
+              <ArrowUpRight
+                className="w-3.5 h-3.5 shrink-0"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            </a>
+          );
+        }
+
+        return (
+          <Link key={item.label} href={item.href} className={className}>
+            <span>{item.label}</span>
+            <ArrowUpRight
+              className="w-3.5 h-3.5 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
