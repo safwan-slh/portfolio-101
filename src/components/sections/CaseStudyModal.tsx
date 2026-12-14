@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import type { ProjectCaseStudy } from "@/data";
-import { CornerBrackets, TechBadge } from "@/components/ui";
+import { Button, TechBadge } from "@/components/ui";
 
 interface CaseStudyModalProps {
   project: ProjectCaseStudy | null;
@@ -69,15 +69,16 @@ export function CaseStudyModal({
             </span>
           </div>
 
-          <button
-            type="button"
+          <Button
+            variant="utility"
+            size="sm"
+            invertOnHover
             onClick={onClose}
-            className="group relative inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface font-mono text-label-sm text-on-surface uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring shrink-0"
+            className="shrink-0"
           >
-            <CornerBrackets size="sm" tone="outline" hoverPrimary />
             <span>CLOSE [ESC]</span>
             <X className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-          </button>
+          </Button>
         </div>
 
         {/* Modal Header */}
@@ -137,48 +138,39 @@ export function CaseStudyModal({
           </div>
 
           <div className="flex flex-wrap items-center gap-gutter-sm shrink-0">
-            <button
-              type="button"
-              onClick={onPrev}
-              className="group relative inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface font-mono text-label-sm text-on-surface uppercase hover:bg-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring"
-            >
-              <CornerBrackets size="sm" tone="outline" hoverPrimary />
+            <Button variant="utility" size="sm" onClick={onPrev}>
               <ArrowLeft
-                className="w-3 h-3 transition-transform duration-state-change ease-state-change group-hover:-translate-x-0.5"
+                className="w-3 h-3 transition-transform duration-state-change ease-state-change group-hover/btn:-translate-x-0.5"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
               <span>PREV</span>
-            </button>
+            </Button>
 
-            <button
-              type="button"
-              onClick={onNext}
-              className="group relative inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface font-mono text-label-sm text-on-surface uppercase hover:bg-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring"
-            >
-              <CornerBrackets size="sm" tone="outline" hoverPrimary />
+            <Button variant="utility" size="sm" onClick={onNext}>
               <span>NEXT</span>
               <ArrowRight
-                className="w-3 h-3 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5"
+                className="w-3 h-3 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-            </button>
+            </Button>
 
-            <a
+            <Button
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface text-on-surface font-mono text-label-sm uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change swiss-focus-ring"
+              variant="primary"
+              size="sm"
+              className="px-gutter-md"
             >
-              <CornerBrackets size="sm" tone="primary" />
               <span>REPOSITORY</span>
               <ArrowUpRight
-                className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
-            </a>
+            </Button>
           </div>
         </div>
       </div>

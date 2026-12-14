@@ -1,6 +1,6 @@
 import { ArrowDownRight } from "lucide-react";
 import type { HeroContent } from "@/data";
-import { CornerBrackets, SectionSeamCrosshairs } from "@/components/ui";
+import { Button, CornerBrackets, SectionSeamCrosshairs } from "@/components/ui";
 
 interface HeroSectionProps {
   content: HeroContent;
@@ -65,30 +65,22 @@ export function HeroSection({ content }: HeroSectionProps) {
             </p>
 
             <div className="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-md">
-              <a
-                href={content.primaryCta.href}
-                className="group relative inline-flex items-center justify-center gap-gutter-sm bg-surface-container-low text-on-surface px-gutter-lg py-gutter-md transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary swiss-focus-ring"
-              >
-                <CornerBrackets size="md" tone="primary" />
-                <span className="font-mono text-label-lg uppercase">
-                  {content.primaryCta.label}
-                </span>
+              <Button href={content.primaryCta.href} variant="primary" size="md">
+                <span>{content.primaryCta.label}</span>
                 <ArrowDownRight
-                  className="w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  className="w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:translate-y-0.5"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-              </a>
+              </Button>
 
-              <a
+              <Button
                 href={content.secondaryCta.href}
-                className="group relative inline-flex items-center justify-center gap-gutter-sm bg-surface text-on-surface px-gutter-lg py-gutter-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low swiss-focus-ring"
+                variant="secondary"
+                size="md"
               >
-                <CornerBrackets size="md" tone="outline" hoverPrimary />
-                <span className="font-mono text-label-lg uppercase">
-                  {content.secondaryCta.label}
-                </span>
-              </a>
+                <span>{content.secondaryCta.label}</span>
+              </Button>
             </div>
           </div>
 

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { AboutContactContent } from "@/data";
 import {
-  CornerBrackets,
+  Button,
   SectionHeader,
   SectionSeamCrosshairs,
 } from "@/components/ui";
@@ -87,12 +87,16 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm border border-outline-variant bg-surface-container-low text-on-surface transition-colors duration-state-change ease-state-change hover:bg-inverse-surface hover:text-inverse-on-surface hover:border-inverse-surface text-left cursor-pointer swiss-focus-ring"
+              className="group relative overflow-hidden w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm border border-outline-variant rounded-sm bg-surface-container-low text-on-surface transition-colors duration-state-change ease-state-change hover:text-inverse-on-surface hover:border-inverse-surface text-left cursor-pointer swiss-focus-ring"
             >
-              <span className="font-mono text-label-md truncate">
+              <span
+                className="absolute inset-0 bg-inverse-surface origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-nav-track ease-nav-track pointer-events-none"
+                aria-hidden="true"
+              />
+              <span className="relative z-10 font-mono text-label-md truncate">
                 {content.email}
               </span>
-              <span className="font-mono text-label-sm uppercase shrink-0">
+              <span className="relative z-10 font-mono text-label-sm uppercase shrink-0">
                 {copied ? content.copiedEmailLabel : content.copyEmailLabel}
               </span>
             </button>
@@ -103,11 +107,17 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
                 href={channel.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm border border-outline-variant bg-surface text-on-surface transition-colors duration-state-change ease-state-change hover:bg-inverse-surface hover:text-inverse-on-surface hover:border-inverse-surface swiss-focus-ring"
+                className="group relative overflow-hidden w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm border border-outline-variant rounded-sm bg-surface text-on-surface transition-colors duration-state-change ease-state-change hover:text-inverse-on-surface hover:border-inverse-surface swiss-focus-ring"
               >
-                <span className="font-mono text-label-md">{channel.label}</span>
+                <span
+                  className="absolute inset-0 bg-inverse-surface origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-nav-track ease-nav-track pointer-events-none"
+                  aria-hidden="true"
+                />
+                <span className="relative z-10 font-mono text-label-md">
+                  {channel.label}
+                </span>
                 <ArrowUpRight
-                  className="w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="relative z-10 w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
@@ -180,20 +190,14 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
             </div>
 
             <div className="flex flex-wrap items-center justify-between pt-gutter-sm gap-gutter-md">
-              <button
-                type="submit"
-                className="group relative inline-flex items-center justify-center gap-gutter-sm bg-surface-container-low text-on-surface px-gutter-lg py-gutter-md transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary cursor-pointer swiss-focus-ring"
-              >
-                <CornerBrackets size="md" tone="primary" />
-                <span className="font-mono text-label-lg uppercase">
-                  {content.form.submitLabel}
-                </span>
+              <Button type="submit" variant="primary" size="md">
+                <span>{content.form.submitLabel}</span>
                 <ArrowUpRight
-                  className="w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-              </button>
+              </Button>
 
               {submitted && (
                 <span

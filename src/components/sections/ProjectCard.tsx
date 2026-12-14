@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectCaseStudy } from "@/data";
-import { CornerBrackets, TechBadge } from "@/components/ui";
+import { Button, TechBadge } from "@/components/ui";
 
 interface ProjectCardProps {
   project: ProjectCaseStudy;
@@ -46,22 +46,23 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           {project.metric}
         </span>
 
-        <button
-          type="button"
+        <Button
+          variant="utility"
+          size="compact"
+          invertOnHover
           onClick={(e) => {
             e.stopPropagation();
             onSelect(project);
           }}
-          className="group/btn relative inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface font-mono text-label-md uppercase text-on-surface hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring shrink-0"
+          className="shrink-0"
         >
-          <CornerBrackets size="sm" tone="outline" hoverPrimary />
           <span>{project.actionLabel}</span>
           <ArrowUpRight
             className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             strokeWidth={1.75}
             aria-hidden="true"
           />
-        </button>
+        </Button>
       </footer>
     </article>
   );

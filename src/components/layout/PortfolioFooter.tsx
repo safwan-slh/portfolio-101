@@ -2,7 +2,7 @@
 
 import { ArrowUp } from "lucide-react";
 import type { SiteMeta } from "@/data";
-import { CornerBrackets } from "@/components/ui";
+import { Button } from "@/components/ui";
 
 interface PortfolioFooterProps {
   meta: SiteMeta;
@@ -19,19 +19,16 @@ export function PortfolioFooter({ meta, onScrollToTop }: PortfolioFooterProps) {
         {meta.footerTitle}
       </span>
       <div className="flex items-center gap-gutter-md">
-        <button
-          type="button"
-          onClick={onScrollToTop}
-          className="group lg:hidden relative inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface font-mono text-label-sm text-on-surface-variant uppercase hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer swiss-focus-ring"
-        >
-          <CornerBrackets size="sm" tone="outline" hoverPrimary />
-          <ArrowUp
-            className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"
-            strokeWidth={1.75}
-            aria-hidden="true"
-          />
-          <span>TOP</span>
-        </button>
+        <div className="lg:hidden">
+          <Button variant="utility" size="sm" muted onClick={onScrollToTop}>
+            <ArrowUp
+              className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover/btn:-translate-y-0.5"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <span>TOP</span>
+          </Button>
+        </div>
         <span className="font-mono text-label-sm text-on-surface-variant tabular-nums">
           {meta.copyright}
         </span>
