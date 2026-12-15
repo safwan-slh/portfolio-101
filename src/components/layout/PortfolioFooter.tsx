@@ -15,7 +15,7 @@ export function PortfolioFooter({ meta, onScrollToTop }: PortfolioFooterProps) {
       <span className="font-mono text-label-sm text-on-surface-variant uppercase">
         {meta.footerRights}
       </span>
-      <span className="font-mono text-label-sm text-on-surface-variant uppercase text-center">
+      <span className="order-first sm:order-none font-mono text-label-sm text-on-surface-variant uppercase text-center">
         {meta.footerTitle}
       </span>
       <div className="flex items-center gap-gutter-md">

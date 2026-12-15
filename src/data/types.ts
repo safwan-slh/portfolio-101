@@ -124,6 +124,8 @@ export interface AboutContactContent {
     messageLabel: string;
     messagePlaceholder: string;
     submitLabel: string;
+    sendingLabel: string;
     feedbackMessage: string;
+    errorFallback: string;
   };
 }

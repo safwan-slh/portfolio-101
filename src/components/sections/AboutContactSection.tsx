@@ -1,15 +1,25 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Download } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Download,
+  Loader2,
+} from "lucide-react";
 import type { AboutContactContent } from "@/data";
 import {
   Button,
+  CornerBrackets,
   SectionHeader,
   SectionSeamCrosshairs,
 } from "@/components/ui";
 import { playSound } from "@/lib/sound";
+
+type FormStatus = "idle" | "sending" | "success" | "error";
 
 interface AboutContactSectionProps {
   content: AboutContactContent;
@@ -17,7 +27,17 @@ interface AboutContactSectionProps {
 
 export function AboutContactSection({ content }: AboutContactSectionProps) {
   const [copied, setCopied] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   function handleCopyEmail() {
     if (navigator.clipboard?.writeText) {
@@ -25,15 +45,67 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
     }
     playSound("confirm");
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      copyTimerRef.current = null;
+    }, 2000);
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    playSound("confirm");
-    setSubmitted(true);
-    e.currentTarget.reset();
+  function handleFieldInput() {
+    if (status === "success" || status === "error") {
+      setStatus("idle");
+      setErrorMessage(null);
+    }
   }
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (status === "sending") return;
+
+    const formEl = e.currentTarget;
+    const formData = new FormData(formEl);
+
+    setStatus("sending");
+    setErrorMessage(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          message: formData.get("message"),
+          website: formData.get("website"),
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        playSound("click");
+        setStatus("error");
+        setErrorMessage(data.error || content.form.errorFallback);
+        return;
+      }
+
+      playSound("confirm");
+      setStatus("success");
+      formEl.reset();
+    } catch {
+      playSound("click");
+      setStatus("error");
+      setErrorMessage(content.form.errorFallback);
+    }
+  }
+
+  const isSending = status === "sending";
 
   return (
     <section
@@ -43,12 +115,12 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
     >
       <SectionSeamCrosshairs />
 
-      {/* Subtle Dashed Geometric Circle Guide (Mobile, Tablet & Desktop) */}
+      {/* Subtle Dashed Geometric Circle Guide (Bookends Hero Orbit) */}
       <div
         className="absolute inset-0 overflow-hidden pointer-events-none"
         aria-hidden="true"
       >
-        <div className="absolute -right-16 -bottom-16 w-56 h-56 md:-right-24 md:-bottom-24 md:w-80 md:h-80 rounded-full border border-dashed border-outline-variant/75" />
+        <div className="absolute -right-16 -bottom-16 w-56 h-56 md:-right-24 md:-bottom-24 md:w-80 md:h-80 rounded-full border border-dashed border-outline-variant/75 motion-safe:animate-[spin_120s_linear_infinite]" />
       </div>
 
       <SectionHeader
@@ -91,7 +163,8 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
         {/* Left: Bio + Editorial Portrait + Direct Channels */}
         <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-start">
-            <div className="sm:col-span-5 border border-outline-variant bg-surface-container-low p-gutter-xs rounded-sm">
+            <div className="relative sm:col-span-5 border border-outline-variant bg-surface-container-low p-gutter-xs rounded-sm">
+              <CornerBrackets size="sm" tone="outline" align="border" />
               <Image
                 src={content.portrait.src}
                 alt={content.portrait.alt}
@@ -129,8 +202,23 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
               <span className="relative z-10 font-mono text-label-md truncate">
                 {content.email}
               </span>
-              <span className="relative z-10 font-mono text-label-sm uppercase shrink-0">
-                {copied ? content.copiedEmailLabel : content.copyEmailLabel}
+              <span className="relative z-10 inline-flex items-center gap-gutter-xs font-mono text-label-sm uppercase shrink-0">
+                <span>
+                  {copied ? content.copiedEmailLabel : content.copyEmailLabel}
+                </span>
+                {copied ? (
+                  <Check
+                    className="w-3.5 h-3.5 shrink-0"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Copy
+                    className="w-3.5 h-3.5 shrink-0"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                )}
               </span>
             </button>
 
@@ -161,7 +249,14 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
         </div>
 
         {/* Right: Direct Message Form */}
-        <div className="lg:col-span-6 bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md sm:p-gutter-lg">
+        <div className="group/form relative lg:col-span-6 bg-surface-container-low border border-outline-variant focus-within:border-primary transition-colors duration-state-change ease-state-change rounded-sm p-gutter-md sm:p-gutter-lg">
+          <span
+            className="absolute inset-0 opacity-0 group-focus-within/form:opacity-100 transition-opacity duration-state-change ease-state-change pointer-events-none"
+            aria-hidden="true"
+          >
+            <CornerBrackets size="md" tone="primary" align="border" />
+          </span>
+
           <div className="border-b border-outline-variant pb-gutter-md mb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-sm">
             <h3 className="font-title text-title-lg text-on-surface">
               {content.form.title}
@@ -171,7 +266,23 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
             </span>
           </div>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md">
+          <form
+            onSubmit={handleSubmit}
+            onInput={handleFieldInput}
+            className="flex flex-col gap-gutter-md"
+          >
+            {/* Anti-spam honeypot field */}
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="sender-website">Website</label>
+              <input
+                id="sender-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+
             <div className="flex flex-col gap-gutter-xs">
               <label
                 htmlFor="sender-name"
@@ -184,8 +295,9 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
                 name="name"
                 type="text"
                 required
+                disabled={isSending}
                 placeholder={content.form.namePlaceholder}
-                className="w-full bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-lg sm:text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-0 transition-colors duration-state-change ease-state-change"
+                className="w-full bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-lg sm:text-body-md text-on-surface placeholder:text-on-surface-variant/55 focus:border-primary focus:outline-none focus:ring-0 disabled:opacity-60 transition-colors duration-state-change ease-state-change"
               />
             </div>
 
@@ -201,8 +313,9 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
                 name="email"
                 type="email"
                 required
+                disabled={isSending}
                 placeholder={content.form.emailPlaceholder}
-                className="w-full bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-lg sm:text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-0 transition-colors duration-state-change ease-state-change"
+                className="w-full bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-lg sm:text-body-md text-on-surface placeholder:text-on-surface-variant/55 focus:border-primary focus:outline-none focus:ring-0 disabled:opacity-60 transition-colors duration-state-change ease-state-change"
               />
             </div>
 
@@ -218,27 +331,67 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
                 name="message"
                 rows={3}
                 required
+                minLength={10}
+                disabled={isSending}
                 placeholder={content.form.messagePlaceholder}
-                className="w-full bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-lg sm:text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-0 transition-colors duration-state-change ease-state-change"
+                className="w-full bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-lg sm:text-body-md text-on-surface placeholder:text-on-surface-variant/55 focus:border-primary focus:outline-none focus:ring-0 disabled:opacity-60 transition-colors duration-state-change ease-state-change"
               />
             </div>
 
             <div className="flex flex-wrap items-center justify-between pt-gutter-sm gap-gutter-md">
-              <Button type="submit" variant="primary" size="md" sound={false}>
-                <span>{content.form.submitLabel}</span>
-                <ArrowUpRight
-                  className="w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
+              <Button
+                type="submit"
+                variant="primary"
+                size="md"
+                sound={false}
+                disabled={isSending}
+                className="w-full sm:w-auto"
+              >
+                <span>
+                  {isSending
+                    ? content.form.sendingLabel
+                    : content.form.submitLabel}
+                </span>
+                {isSending ? (
+                  <Loader2
+                    className="w-4 h-4 shrink-0 animate-spin"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <ArrowUpRight
+                    className="w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                )}
               </Button>
 
-              {submitted && (
+              {status === "success" && (
                 <span
                   role="status"
-                  className="font-mono text-label-sm text-on-surface uppercase"
+                  className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-surface border border-outline-variant rounded-sm font-mono text-label-sm text-on-surface uppercase"
                 >
-                  {content.form.feedbackMessage}
+                  <Check
+                    className="w-3.5 h-3.5 shrink-0"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                  <span>{content.form.feedbackMessage}</span>
+                </span>
+              )}
+
+              {status === "error" && errorMessage && (
+                <span
+                  role="alert"
+                  className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-error-container/40 border border-error rounded-sm font-mono text-label-sm text-error uppercase"
+                >
+                  <AlertCircle
+                    className="w-3.5 h-3.5 shrink-0"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span>{errorMessage}</span>
                 </span>
               )}
             </div>

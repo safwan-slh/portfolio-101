@@ -278,6 +278,8 @@ export const ABOUT_CONTACT_CONTENT: AboutContactContent = {
     messagePlaceholder:
       "Hiring for Senior Full Stack Engineer (TypeScript / Go)...",
     submitLabel: "Send Inquiry",
+    sendingLabel: "Sending...",
     feedbackMessage: "INQUIRY LOGGED — THANK YOU",
+    errorFallback: "DELIVERY FAILED — USE DIRECT EMAIL",
   },
 };
