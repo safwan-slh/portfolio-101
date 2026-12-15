@@ -12,6 +12,7 @@ import type {
 
 export const SITE_META: SiteMeta = {
   brand: "SAFWAN.DEV",
+  cvDownloadHref: "/cv.pdf",
   availabilityLabel: "OPEN TO FULL-TIME ROLES",
   availabilityAriaLabel: "Available for hire",
   editionLabel: "PORTFOLIO — EDITION 04",

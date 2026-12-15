@@ -17,6 +17,7 @@ export interface QuickLinkItem {
 
 export interface SiteMeta {
   brand: string;
+  cvDownloadHref: string;
   availabilityLabel: string;
   availabilityAriaLabel: string;
   editionLabel: string;

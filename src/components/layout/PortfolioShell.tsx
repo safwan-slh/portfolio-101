@@ -111,8 +111,8 @@ export function PortfolioShell({ children }: PortfolioShellProps) {
 
       <MobileStickyHeader
         brand={SITE_META.brand}
+        cvDownloadHref={SITE_META.cvDownloadHref}
         sections={NAV_SECTIONS}
-        quickLinks={QUICK_LINKS}
         activeSection={activeSection}
         scrollPercent={scrollPercent}
         onNavigate={navigateToSection}
