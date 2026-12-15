@@ -5,6 +5,7 @@ import type { NavSectionItem, SectionId } from "@/data";
 const ARC_TOTAL_LENGTH = 432;
 
 const ARC_SLOTS: Record<number, { x: number; y: number }> = {
+  [-2]: { x: 20, y: 46 },
   [-1]: { x: 68, y: 122 },
   [0]: { x: 88, y: 214 },
   [1]: { x: 68, y: 306 },
@@ -64,8 +65,8 @@ export function CurvedArcNav({
           let coords: { x: number; y: number };
           let isVisible = true;
 
-          if (diff < -1) {
-            coords = { x: 20, y: 46 };
+          if (diff < -2) {
+            coords = { x: -28, y: -2 };
             isVisible = false;
           } else if (diff > 2) {
             coords = { x: -28, y: 430 };
@@ -74,20 +75,27 @@ export function CurvedArcNav({
             coords = ARC_SLOTS[diff] ?? { x: 88, y: 214 };
           }
 
+          const distance = Math.abs(diff);
+          const visibilityClass = !isVisible
+            ? "opacity-0 pointer-events-none"
+            : distance === 0
+              ? "opacity-100 pointer-events-auto"
+              : distance === 1
+                ? "opacity-80 hover:opacity-100 focus-within:opacity-100 pointer-events-auto"
+                : "opacity-55 hover:opacity-100 focus-within:opacity-100 pointer-events-auto";
+
           return (
             <li
               key={section.id}
-              className={`absolute left-0 top-0 transition-[transform,opacity] duration-surface-enter ease-surface-enter ${
-                isVisible
-                  ? "opacity-100 pointer-events-auto"
-                  : "opacity-0 pointer-events-none"
-              }`}
+              aria-hidden={!isVisible || undefined}
+              className={`absolute left-0 top-0 transition-[transform,opacity] duration-surface-enter ease-surface-enter ${visibilityClass}`}
               style={{
                 transform: `translate3d(${coords.x}px, ${coords.y}px, 0)`,
               }}
             >
               <a
                 href={`#${section.id}`}
+                tabIndex={isVisible ? 0 : -1}
                 aria-current={isMatch ? "location" : undefined}
                 onClick={(e) => {
                   e.preventDefault();
@@ -115,10 +123,10 @@ export function CurvedArcNav({
                   </span>
                 </span>
                 <span
-                  className={`pl-4 mt-0.5 font-mono text-label-sm uppercase whitespace-nowrap ${
+                  className={`pl-4 mt-0.5 font-mono text-label-sm uppercase whitespace-nowrap transition-[opacity,transform,color] duration-state-change ease-state-change ${
                     isMatch
-                      ? "text-on-surface underline underline-offset-4"
-                      : "hidden group-hover:inline-block text-on-surface-variant"
+                      ? "opacity-100 translate-y-0 text-on-surface underline underline-offset-4"
+                      : "opacity-0 -translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 text-on-surface-variant"
                   }`}
                 >
                   {section.label}
