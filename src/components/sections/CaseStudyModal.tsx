@@ -1,35 +1,67 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import type { ProjectCaseStudy } from "@/data";
 import { Button, TechBadge } from "@/components/ui";
+import { playSound } from "@/lib/sound";
 
 interface CaseStudyModalProps {
   project: ProjectCaseStudy | null;
+  currentIndex: number;
+  totalCount: number;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
 }
 
+function renderRole(role: string) {
+  const sep = " // ";
+  const idx = role.indexOf(sep);
+  if (idx === -1) return role;
+  return (
+    <>
+      <span className="text-on-surface-variant">
+        {role.slice(0, idx + sep.length)}
+      </span>
+      <span className="text-on-surface">{role.slice(idx + sep.length)}</span>
+    </>
+  );
+}
+
 export function CaseStudyModal({
   project,
+  currentIndex,
+  totalCount,
   onClose,
   onPrev,
   onNext,
 }: CaseStudyModalProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const isOpen = project !== null;
+
   useEffect(() => {
-    if (!project) return;
+    if (!isOpen) return;
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    panelRef.current?.focus({ preventScroll: true });
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        playSound("click");
         onClose();
       } else if (e.key === "ArrowLeft") {
+        playSound("navTick");
         onPrev();
       } else if (e.key === "ArrowRight") {
+        playSound("navTick");
         onNext();
       }
     };
@@ -38,10 +70,14 @@ export function CaseStudyModal({
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
+      previousFocusRef.current?.focus({ preventScroll: true });
     };
-  }, [project, onClose, onPrev, onNext]);
+  }, [isOpen, onClose, onPrev, onNext]);
 
   if (!project) return null;
+
+  const formattedIndex = String(currentIndex).padStart(2, "0");
+  const formattedTotal = String(totalCount).padStart(2, "0");
 
   return (
     <div
@@ -49,13 +85,20 @@ export function CaseStudyModal({
       aria-modal="true"
       aria-labelledby="case-study-title"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) {
+          playSound("click");
+          onClose();
+        }
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md md:p-gutter-xl bg-scrim"
+      className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md md:p-gutter-xl bg-scrim motion-safe:animate-[modal-scrim-in_180ms_ease-out]"
     >
-      <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-surface border border-outline rounded-sm shadow-sm">
-        {/* Modal Top Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md">
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-surface border border-outline rounded-sm shadow-sm focus:outline-none motion-safe:animate-[modal-panel-in_240ms_cubic-bezier(0.2,0,0,1)]"
+      >
+        {/* Sticky Modal Top Bar */}
+        <div className="sticky top-0 z-10 bg-surface/95 backdrop-blur-sm flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md">
           <div className="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
             <span className="font-mono text-label-md text-on-surface-variant uppercase tabular-nums">
               {project.eyebrow}
@@ -91,10 +134,14 @@ export function CaseStudyModal({
           </h2>
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
             <span className="font-mono text-label-md text-on-surface-variant uppercase">
-              {project.role}
+              {renderRole(project.role)}
             </span>
-            <span className="font-mono text-mono-sm text-on-surface tabular-nums">
-              {project.metric}
+            <span className="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-on-surface tabular-nums">
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-primary shrink-0"
+                aria-hidden="true"
+              />
+              <span>{project.metric}</span>
             </span>
           </div>
         </div>
@@ -137,40 +184,56 @@ export function CaseStudyModal({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-gutter-sm shrink-0">
-            <Button variant="utility" size="sm" onClick={onPrev}>
-              <ArrowLeft
-                className="w-3 h-3 transition-transform duration-state-change ease-state-change group-hover/btn:-translate-x-0.5"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <span>PREV</span>
-            </Button>
+          <div className="w-full sm:w-auto flex flex-wrap items-center justify-between sm:justify-end gap-gutter-sm shrink-0">
+            <span className="font-mono text-label-sm tabular-nums text-on-surface-variant sm:mr-gutter-xs">
+              <span className="text-on-surface">{formattedIndex}</span> /{" "}
+              {formattedTotal}
+            </span>
 
-            <Button variant="utility" size="sm" onClick={onNext}>
-              <span>NEXT</span>
-              <ArrowRight
-                className="w-3 h-3 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            </Button>
+            <div className="flex flex-wrap items-center justify-end gap-gutter-xs sm:gap-gutter-sm">
+              <Button
+                variant="utility"
+                size="sm"
+                sound="navTick"
+                onClick={onPrev}
+              >
+                <ArrowLeft
+                  className="w-3 h-3 transition-transform duration-state-change ease-state-change group-hover/btn:-translate-x-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span>PREV</span>
+              </Button>
 
-            <Button
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="primary"
-              size="sm"
-              className="px-gutter-md"
-            >
-              <span>REPOSITORY</span>
-              <ArrowUpRight
-                className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            </Button>
+              <Button
+                variant="utility"
+                size="sm"
+                sound="navTick"
+                onClick={onNext}
+              >
+                <span>NEXT</span>
+                <ArrowRight
+                  className="w-3 h-3 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </Button>
+
+              <Button
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="primary"
+                size="sm"
+              >
+                <span>REPOSITORY</span>
+                <ArrowUpRight
+                  className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </Button>
+            </div>
           </div>
         </div>
       </div>

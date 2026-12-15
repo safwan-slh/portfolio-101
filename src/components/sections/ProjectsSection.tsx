@@ -74,6 +74,8 @@ export function ProjectsSection({ header, projects }: ProjectsSectionProps) {
 
       <CaseStudyModal
         project={activeProject}
+        currentIndex={activeIndex + 1}
+        totalCount={projects.length}
         onClose={handleClose}
         onPrev={handlePrev}
         onNext={handleNext}
