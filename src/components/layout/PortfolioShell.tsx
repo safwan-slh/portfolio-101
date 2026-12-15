@@ -120,7 +120,7 @@ export function PortfolioShell({ children }: PortfolioShellProps) {
         onNavigate={navigateToSection}
       />
 
-      <main className="w-full flex flex-col lg:pl-44 relative z-10">
+      <main className="w-full flex flex-col lg:pl-48 relative z-10">
         <SwissGridGuides />
         <TopMetadataBar meta={SITE_META} />
         {children}

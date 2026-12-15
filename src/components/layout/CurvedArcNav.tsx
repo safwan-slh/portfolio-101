@@ -33,7 +33,7 @@ export function CurvedArcNav({
   return (
     <nav
       aria-label="Section navigation"
-      className="hidden lg:block fixed left-0 top-1/2 -translate-y-1/2 w-56 h-[460px] z-30 pointer-events-none"
+      className="hidden lg:block fixed left-0 top-1/2 -translate-y-1/2 w-48 h-[460px] z-30 pointer-events-none"
     >
       {/* Geometric Circular Arc Backdrop + Scroll Progress Stroke */}
       <svg
@@ -93,27 +93,29 @@ export function CurvedArcNav({
                   e.preventDefault();
                   onNavigate(section.id);
                 }}
-                className="group flex items-center gap-gutter-sm cursor-pointer swiss-focus-ring"
+                className="group flex flex-col items-start cursor-pointer swiss-focus-ring"
               >
-                <span
-                  className={`w-2 h-2 rounded-full transition-[transform,background-color] duration-nav-track ease-nav-track shrink-0 ${
-                    isMatch
-                      ? "bg-primary scale-125"
-                      : "bg-outline-variant scale-75 group-hover:scale-100 group-hover:bg-outline"
-                  }`}
-                  aria-hidden="true"
-                />
-                <span
-                  className={`font-mono text-mono-lg tabular-nums transition-colors duration-nav-track ease-nav-track ${
-                    isMatch
-                      ? "text-on-surface"
-                      : "text-outline group-hover:text-on-surface"
-                  }`}
-                >
-                  {section.number}
+                <span className="inline-flex items-center gap-gutter-sm">
+                  <span
+                    className={`w-2 h-2 rounded-full transition-[transform,background-color] duration-nav-track ease-nav-track shrink-0 ${
+                      isMatch
+                        ? "bg-primary scale-125"
+                        : "bg-outline-variant scale-75 group-hover:scale-100 group-hover:bg-outline"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span
+                    className={`font-mono text-mono-lg tabular-nums transition-colors duration-nav-track ease-nav-track ${
+                      isMatch
+                        ? "text-on-surface"
+                        : "text-outline group-hover:text-on-surface"
+                    }`}
+                  >
+                    {section.number}
+                  </span>
                 </span>
                 <span
-                  className={`font-mono text-label-sm uppercase ${
+                  className={`pl-4 mt-0.5 font-mono text-label-sm uppercase whitespace-nowrap ${
                     isMatch
                       ? "text-on-surface underline underline-offset-4"
                       : "hidden group-hover:inline-block text-on-surface-variant"
