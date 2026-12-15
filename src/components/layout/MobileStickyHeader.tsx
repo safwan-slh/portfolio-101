@@ -88,13 +88,14 @@ export function MobileStickyHeader({
           <a
             key={section.id}
             href={`#${section.id}`}
+            title={`${section.number} / ${section.label}`}
             aria-label={`${section.number} ${section.label}`}
             aria-current={isMatch ? "location" : undefined}
             onClick={(e) => {
               e.preventDefault();
               onNavigate(section.id);
             }}
-            className={`px-1 py-0.5 font-mono text-label-md tabular-nums transition-[opacity,color] duration-nav-track ease-nav-track hover:opacity-100 focus-visible:opacity-100 swiss-focus-ring ${opacityClass} ${
+            className={`inline-flex items-center justify-center min-w-[30px] sm:min-w-[36px] min-h-[32px] px-1.5 font-mono text-label-md tabular-nums transition-[opacity,color,transform] duration-nav-track ease-nav-track hover:opacity-100 focus-visible:opacity-100 active:scale-95 swiss-focus-ring ${opacityClass} ${
               isMatch
                 ? "text-on-surface underline underline-offset-4"
                 : "text-on-surface-variant hover:text-on-surface hover:underline underline-offset-4"
@@ -109,7 +110,7 @@ export function MobileStickyHeader({
 
   return (
     <header
-      className={`lg:hidden sticky top-0 z-30 bg-surface border-b border-outline-variant transition-transform duration-nav-track ease-nav-track will-change-transform sm:translate-y-0 focus-within:translate-y-0 ${
+      className={`lg:hidden sticky top-0 z-30 bg-surface/92 backdrop-blur-sm border-b border-outline-variant transition-transform duration-nav-track ease-nav-track will-change-transform sm:translate-y-0 focus-within:translate-y-0 ${
         hideTopRow ? "-translate-y-11" : "translate-y-0"
       }`}
     >
@@ -135,7 +136,7 @@ export function MobileStickyHeader({
 
         {/* Center (sm+ only): Section Numbers */}
         {renderSectionLinks(
-          "hidden sm:flex justify-self-center items-center gap-gutter-md",
+          "hidden sm:flex justify-self-center items-center gap-gutter-xs",
         )}
 
         {/* Right: Download CV + Sound + Theme Toggle */}
@@ -162,7 +163,7 @@ export function MobileStickyHeader({
       </div>
 
       {/* Row 2 (< sm only): Pinned Active Section Telemetry + Section Numbers */}
-      <div className="sm:hidden border-t border-outline-variant/75 px-gutter-md py-1.5 flex items-center justify-between gap-gutter-sm">
+      <div className="sm:hidden border-t border-outline-variant/75 px-gutter-md py-0.5 flex items-center justify-between gap-gutter-sm">
         <span className="inline-flex items-center gap-gutter-xs min-w-0">
           <span
             className="w-1.5 h-1.5 rounded-full bg-primary shrink-0"
@@ -173,12 +174,12 @@ export function MobileStickyHeader({
           </span>
         </span>
 
-        {renderSectionLinks("flex items-center gap-gutter-xs shrink-0")}
+        {renderSectionLinks("flex items-center gap-0.5 shrink-0")}
       </div>
 
       {/* Linear Scroll Progress Line */}
       <div
-        className="absolute left-0 bottom-0 h-0.5 bg-outline transition-[width] duration-75"
+        className="absolute left-0 -bottom-px h-0.5 bg-primary transition-[width] duration-75"
         style={{ width: `${scrollPercent}%` }}
         aria-hidden="true"
       />
