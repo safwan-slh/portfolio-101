@@ -9,6 +9,7 @@ import {
   SectionHeader,
   SectionSeamCrosshairs,
 } from "@/components/ui";
+import { playSound } from "@/lib/sound";
 
 interface AboutContactSectionProps {
   content: AboutContactContent;
@@ -22,12 +23,14 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(content.email).catch(() => {});
     }
+    playSound("confirm");
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    playSound("confirm");
     setSubmitted(true);
     e.currentTarget.reset();
   }
@@ -137,6 +140,7 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
                 href={channel.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => playSound("click")}
                 className="group relative overflow-hidden w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm border border-outline-variant rounded-sm bg-surface text-on-surface transition-colors duration-state-change ease-state-change hover:text-inverse-on-surface hover:border-inverse-surface swiss-focus-ring"
               >
                 <span
@@ -220,7 +224,7 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
             </div>
 
             <div className="flex flex-wrap items-center justify-between pt-gutter-sm gap-gutter-md">
-              <Button type="submit" variant="primary" size="md">
+              <Button type="submit" variant="primary" size="md" sound={false}>
                 <span>{content.form.submitLabel}</span>
                 <ArrowUpRight
                   className="w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"

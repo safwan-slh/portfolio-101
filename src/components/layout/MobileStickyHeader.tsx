@@ -3,6 +3,7 @@
 import { Download } from "lucide-react";
 import type { NavSectionItem, SectionId } from "@/data";
 import { Button } from "@/components/ui";
+import { SoundToggle } from "./SoundToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface MobileStickyHeaderProps {
@@ -23,7 +24,7 @@ export function MobileStickyHeader({
   onNavigate,
 }: MobileStickyHeaderProps) {
   return (
-    <header className="lg:hidden sticky top-0 z-30 bg-surface border-b border-outline-variant px-gutter-md py-gutter-sm grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm">
+    <header className="lg:hidden sticky top-0 z-30 bg-surface border-b border-outline-variant px-gutter-md py-gutter-sm grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm">
       <div
         className="absolute left-0 bottom-0 h-0.5 bg-outline transition-[width] duration-75"
         style={{ width: `${scrollPercent}%` }}
@@ -76,7 +77,7 @@ export function MobileStickyHeader({
         })}
       </nav>
 
-      {/* Right: Download CV + Theme Toggle */}
+      {/* Right: Download CV + Sound + Theme Toggle */}
       <div className="justify-self-end flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
         <Button
           href={cvDownloadHref}
@@ -94,6 +95,7 @@ export function MobileStickyHeader({
           <span>CV</span>
         </Button>
 
+        <SoundToggle variant="mobile" />
         <ThemeToggle variant="mobile" />
       </div>
     </header>

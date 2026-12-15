@@ -1,5 +1,6 @@
 import type { SiteMeta } from "@/data";
 import { SectionSeamCrosshairs, StatusDot } from "@/components/ui";
+import { SoundToggle } from "./SoundToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface TopMetadataBarProps {
@@ -24,8 +25,11 @@ export function TopMetadataBar({ meta }: TopMetadataBarProps) {
         </span>
       </div>
 
-      <div className="flex items-center justify-end gap-gutter-md">
-        <ThemeToggle variant="desktop" />
+      <div className="flex items-center justify-end gap-gutter-sm md:gap-gutter-md">
+        <div className="flex items-center gap-gutter-xs">
+          <SoundToggle variant="desktop" />
+          <ThemeToggle variant="desktop" />
+        </div>
         <span className="w-px h-3 bg-outline-variant" aria-hidden="true" />
         <span className="font-mono text-label-md text-on-surface-variant tabular-nums">
           {meta.copyright}

@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectCaseStudy } from "@/data";
 import { Button, TechBadge } from "@/components/ui";
+import { playSound } from "@/lib/sound";
 
 interface ProjectCardProps {
   project: ProjectCaseStudy;
@@ -12,7 +13,10 @@ interface ProjectCardProps {
 export function ProjectCard({ project, onSelect }: ProjectCardProps) {
   return (
     <article
-      onClick={() => onSelect(project)}
+      onClick={() => {
+        playSound("click");
+        onSelect(project);
+      }}
       className="group bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change rounded-sm p-gutter-md sm:p-gutter-lg flex flex-col justify-between gap-gutter-lg h-full cursor-pointer"
     >
       <div className="flex flex-col gap-gutter-md">

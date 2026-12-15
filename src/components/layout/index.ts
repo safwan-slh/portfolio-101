@@ -1,3 +1,4 @@
+export { SoundToggle } from "./SoundToggle";
 export { ThemeToggle } from "./ThemeToggle";
 export { QuickLinks } from "./QuickLinks";
 export { CurvedArcNav } from "./CurvedArcNav";

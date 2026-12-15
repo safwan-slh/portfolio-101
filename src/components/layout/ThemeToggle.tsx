@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui";
+import { playSound } from "@/lib/sound";
 
 const THEME_STORAGE_KEY = "krit-theme";
 const THEME_EVENT = "krit-theme-change";
@@ -68,6 +69,7 @@ export function ThemeToggle({ variant = "desktop" }: ThemeToggleProps) {
   function handleToggle() {
     const nextDark = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", nextDark);
+    playSound(nextDark ? "toggleDark" : "toggleLight");
     try {
       localStorage.setItem(THEME_STORAGE_KEY, nextDark ? "dark" : "light");
     } catch {
@@ -83,6 +85,7 @@ export function ThemeToggle({ variant = "desktop" }: ThemeToggleProps) {
       <Button
         variant="utility"
         size="icon"
+        sound={false}
         onClick={handleToggle}
         aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         className="shrink-0"
@@ -100,6 +103,7 @@ export function ThemeToggle({ variant = "desktop" }: ThemeToggleProps) {
     <Button
       variant="utility"
       size="sm"
+      sound={false}
       onClick={handleToggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className="shrink-0"

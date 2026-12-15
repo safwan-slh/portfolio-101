@@ -1,9 +1,13 @@
+"use client";
+
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
+  MouseEvent,
   ReactNode,
 } from "react";
 import Link from "next/link";
+import { playSound, type SoundKind } from "@/lib/sound";
 import { CornerBrackets } from "./CornerBrackets";
 
 export type ButtonVariant = "primary" | "secondary" | "utility";
@@ -16,6 +20,8 @@ interface ButtonBaseProps {
   invertOnHover?: boolean;
   /** Starts label in muted `on-surface-variant` and brightens on hover. */
   muted?: boolean;
+  /** Tactile Web Audio feedback on click; set `false` to silence or override manually. */
+  sound?: SoundKind | false;
   children: ReactNode;
   className?: string;
 }
@@ -62,6 +68,7 @@ export function Button(props: ButtonProps) {
     size = "md",
     invertOnHover,
     muted = false,
+    sound = "click",
     children,
     className = "",
     ...rest
@@ -129,26 +136,55 @@ export function Button(props: ButtonProps) {
   );
 
   if ("href" in rest && typeof rest.href === "string") {
-    const { href, ...anchorProps } = rest;
+    const { href, onClick, ...anchorProps } = rest;
+    const handleAnchorClick = (e: MouseEvent<HTMLAnchorElement>) => {
+      if (sound !== false) playSound(sound);
+      onClick?.(e);
+    };
+
     const isInternalRoute = href.startsWith("/") && !anchorProps.download;
     if (isInternalRoute) {
       return (
-        <Link href={href} className={sharedClasses} {...anchorProps}>
+        <Link
+          href={href}
+          onClick={handleAnchorClick}
+          className={sharedClasses}
+          {...anchorProps}
+        >
           {innerContent}
         </Link>
       );
     }
     return (
-      <a href={href} className={sharedClasses} {...anchorProps}>
+      <a
+        href={href}
+        onClick={handleAnchorClick}
+        className={sharedClasses}
+        {...anchorProps}
+      >
         {innerContent}
       </a>
     );
   }
 
-  const { type = "button", ...buttonProps } =
-    rest as ButtonHTMLAttributes<HTMLButtonElement>;
+  const {
+    type = "button",
+    onClick,
+    ...buttonProps
+  } = rest as ButtonHTMLAttributes<HTMLButtonElement>;
+
+  const handleButtonClick = (e: MouseEvent<HTMLButtonElement>) => {
+    if (sound !== false) playSound(sound);
+    onClick?.(e);
+  };
+
   return (
-    <button type={type} className={sharedClasses} {...buttonProps}>
+    <button
+      type={type}
+      onClick={handleButtonClick}
+      className={sharedClasses}
+      {...buttonProps}
+    >
       {innerContent}
     </button>
   );
