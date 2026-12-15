@@ -3,6 +3,58 @@
 import type { NavSectionItem, SectionId } from "@/data";
 
 const ARC_TOTAL_LENGTH = 432;
+const ARC_CX = -136;
+const ARC_CY = 230;
+const ARC_RADIUS = 230;
+
+interface ArcTick {
+  key: string;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  kind: "active" | "major" | "minor";
+}
+
+function buildRadialTicks(): ArcTick[] {
+  const majorDegs = [-46.9, -23.6, 0, 23.6, 46.9];
+  const minorDegs = [
+    -52, -41.1, -35.2, -29.4, -17.7, -11.8, -5.9, 5.9, 11.8, 17.7, 29.4, 35.2,
+    41.1, 52,
+  ];
+
+  const makeTick = (
+    deg: number,
+    rInner: number,
+    rOuter: number,
+    kind: ArcTick["kind"],
+  ): ArcTick => {
+    const rad = (deg * Math.PI) / 180;
+    const cos = Math.cos(rad);
+    const sin = Math.sin(rad);
+    return {
+      key: `${kind}-${deg}`,
+      x1: Number((ARC_CX + rInner * cos).toFixed(2)),
+      y1: Number((ARC_CY + rInner * sin).toFixed(2)),
+      x2: Number((ARC_CX + rOuter * cos).toFixed(2)),
+      y2: Number((ARC_CY + rOuter * sin).toFixed(2)),
+      kind,
+    };
+  };
+
+  return [
+    ...minorDegs.map((deg) =>
+      makeTick(deg, ARC_RADIUS - 5, ARC_RADIUS - 0.5, "minor"),
+    ),
+    ...majorDegs.map((deg) =>
+      deg === 0
+        ? makeTick(deg, ARC_RADIUS - 14, ARC_RADIUS - 7, "active")
+        : makeTick(deg, ARC_RADIUS - 12, ARC_RADIUS - 7, "major"),
+    ),
+  ];
+}
+
+const ARC_TICKS = buildRadialTicks();
 
 const ARC_SLOTS: Record<number, { x: number; y: number }> = {
   [-2]: { x: 20, y: 46 },
@@ -44,6 +96,28 @@ export function CurvedArcNav({
         aria-hidden="true"
       >
         <circle cx="-136" cy="230" r="230" stroke="currentColor" strokeWidth="1" />
+        {/* Precision Radial Protractor Tick Marks */}
+        <g>
+          {ARC_TICKS.map((tick) => (
+            <line
+              key={tick.key}
+              x1={tick.x1}
+              y1={tick.y1}
+              x2={tick.x2}
+              y2={tick.y2}
+              className={
+                tick.kind === "active"
+                  ? "text-primary"
+                  : tick.kind === "major"
+                    ? "text-outline"
+                    : "text-outline-variant/80"
+              }
+              stroke="currentColor"
+              strokeWidth={tick.kind === "active" ? 1.5 : 1}
+              strokeLinecap="butt"
+            />
+          ))}
+        </g>
         <path
           d="M 0 44.52 A 230 230 0 0 1 0 415.48"
           className="text-outline"
