@@ -86,7 +86,7 @@ export function CurvedArcNav({
   return (
     <nav
       aria-label="Section navigation"
-      className="hidden lg:block fixed left-0 top-1/2 -translate-y-1/2 w-48 h-[460px] z-30 pointer-events-none"
+      className="hidden lg:block fixed left-0 top-1/2 -translate-y-1/2 origin-left [@media(max-height:680px)]:scale-[0.86] [@media(max-height:580px)]:scale-[0.74] w-48 h-[460px] z-30 pointer-events-none transition-transform duration-surface-enter ease-surface-enter"
     >
       {/* Geometric Circular Arc Backdrop + Scroll Progress Stroke */}
       <svg
