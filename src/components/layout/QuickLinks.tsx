@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { QuickLinkItem } from "@/data";
+import { playSound } from "@/lib/sound";
 
 interface QuickLinksProps {
   links: QuickLinkItem[];
@@ -31,6 +34,7 @@ export function QuickLinks({ links }: QuickLinksProps) {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => playSound("navTick")}
               className={className}
             >
               <span>{item.label}</span>
@@ -40,7 +44,12 @@ export function QuickLinks({ links }: QuickLinksProps) {
         }
 
         return (
-          <Link key={item.label} href={item.href} className={className}>
+          <Link
+            key={item.label}
+            href={item.href}
+            onClick={() => playSound("navTick")}
+            className={className}
+          >
             <span>{item.label}</span>
             {icon}
           </Link>

@@ -1,4 +1,9 @@
-export type SoundKind = "click" | "toggleDark" | "toggleLight" | "confirm";
+export type SoundKind =
+  | "click"
+  | "navTick"
+  | "toggleDark"
+  | "toggleLight"
+  | "confirm";
 
 const SFX_STORAGE_KEY = "safwan-sfx";
 const SFX_EVENT = "safwan-sfx-change";
@@ -123,6 +128,18 @@ export function playSound(kind: SoundKind = "click"): void {
         startFreq: 1350,
         endFreq: 460,
         gain: 0.055,
+        type: "triangle",
+      });
+      break;
+
+    case "navTick":
+      // Tight 11ms rotary-dial detent tick for section & nav links
+      scheduleTone(ctx, {
+        startAt: now,
+        duration: 0.011,
+        startFreq: 1650,
+        endFreq: 680,
+        gain: 0.042,
         type: "triangle",
       });
       break;

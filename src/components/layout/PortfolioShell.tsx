@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { NAV_SECTIONS, QUICK_LINKS, SITE_META, type SectionId } from "@/data";
+import { playSound } from "@/lib/sound";
 import { QuickLinks } from "./QuickLinks";
 import { CurvedArcNav } from "./CurvedArcNav";
 import { BackToTopTelemetry } from "./BackToTopTelemetry";
@@ -78,6 +79,7 @@ export function PortfolioShell({ children }: PortfolioShellProps) {
   }, [updateFromScroll]);
 
   const navigateToSection = useCallback((targetId: SectionId) => {
+    playSound("navTick");
     const targetEl = document.getElementById(targetId);
     if (targetEl) {
       targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
