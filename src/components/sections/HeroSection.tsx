@@ -1,4 +1,4 @@
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDown, ArrowDownRight } from "lucide-react";
 import type { HeroContent } from "@/data";
 import {
   Button,
@@ -13,6 +13,25 @@ interface HeroSectionProps {
   availabilityAriaLabel?: string;
 }
 
+function renderTelemetry(line: string, emphasizeValue = false) {
+  const sep = " // ";
+  const idx = line.indexOf(sep);
+  if (idx === -1) return line;
+
+  return (
+    <>
+      <span className="text-on-surface-variant">
+        {line.slice(0, idx + sep.length)}
+      </span>
+      <span
+        className={`text-on-surface ${emphasizeValue ? "font-medium" : ""}`}
+      >
+        {line.slice(idx + sep.length)}
+      </span>
+    </>
+  );
+}
+
 export function HeroSection({
   content,
   availabilityLabel,
@@ -22,19 +41,26 @@ export function HeroSection({
     <section
       id="hero"
       data-section-number="01"
-      className="scroll-mt-20 sm:scroll-mt-12 lg:scroll-mt-0 relative z-10 border-b border-outline-variant px-gutter-lg md:px-gutter-xl py-12 md:py-section"
+      className="scroll-mt-20 sm:scroll-mt-12 lg:scroll-mt-0 relative z-10 border-b border-outline-variant px-gutter-lg md:px-gutter-xl py-12 md:py-section lg:min-h-[calc(100svh-57px)] lg:flex lg:flex-col lg:justify-center"
     >
       <SectionSeamCrosshairs />
 
-      {/* Dashed Geometric Orbit Ring (Mobile, Tablet & Desktop) */}
+      {/* Concentric Geometric Orbit Rings (Mobile, Tablet & Desktop) */}
       <div
-        className="absolute inset-0 overflow-hidden pointer-events-none"
+        className="absolute inset-0 overflow-hidden pointer-events-none flex items-center justify-center"
         aria-hidden="true"
       >
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[380px] sm:h-[380px] md:w-[480px] md:h-[480px] rounded-full border border-dashed border-outline-variant/80" />
+        {/* Outer Dashed Ring with Glacial Rotation */}
+        <div className="relative w-[300px] h-[300px] sm:w-[380px] sm:h-[380px] md:w-[480px] md:h-[480px] rounded-full border border-dashed border-outline-variant/80 motion-safe:animate-[spin_90s_linear_infinite]">
+          <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 rounded-full bg-outline/60" />
+          <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-1 h-1 rounded-full bg-outline/60" />
+        </div>
+
+        {/* Inner Static Hairline Ring */}
+        <div className="absolute w-[210px] h-[210px] sm:w-[270px] sm:h-[270px] md:w-[340px] md:h-[340px] rounded-full border border-outline-variant/35" />
       </div>
 
-      <div className="max-w-4xl mx-auto flex flex-col items-center gap-gutter-lg md:gap-gutter-xl relative z-10 py-gutter-sm md:py-gutter-lg">
+      <div className="w-full max-w-4xl mx-auto flex flex-col items-center gap-gutter-lg md:gap-gutter-xl relative z-10 py-gutter-sm md:py-gutter-lg">
         {/* Top Eyebrow + Mobile/Tablet Availability Status */}
         <div className="flex flex-col items-center gap-gutter-lg">
           {availabilityLabel && (
@@ -90,8 +116,13 @@ export function HeroSection({
               {content.introText}
             </p>
 
-            <div className="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-md">
-              <Button href={content.primaryCta.href} variant="primary" size="md">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md">
+              <Button
+                href={content.primaryCta.href}
+                variant="primary"
+                size="md"
+                className="w-full sm:w-auto"
+              >
                 <span>{content.primaryCta.label}</span>
                 <ArrowDownRight
                   className="w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:translate-y-0.5"
@@ -104,8 +135,14 @@ export function HeroSection({
                 href={content.secondaryCta.href}
                 variant="secondary"
                 size="md"
+                className="w-full sm:w-auto"
               >
                 <span>{content.secondaryCta.label}</span>
+                <ArrowDown
+                  className="w-4 h-4 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-y-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </Button>
             </div>
           </div>
@@ -114,10 +151,10 @@ export function HeroSection({
           <div className="md:pl-gutter-xl flex flex-col justify-end gap-gutter-md md:pt-gutter-xl">
             <div className="flex flex-col gap-gutter-xs">
               <p className="font-mono text-mono-sm text-on-surface-variant">
-                {content.roleLine}
+                {renderTelemetry(content.roleLine)}
               </p>
               <p className="font-mono text-mono-sm text-on-surface-variant">
-                {content.engineerLine}
+                {renderTelemetry(content.engineerLine, true)}
               </p>
             </div>
 
@@ -137,10 +174,10 @@ export function HeroSection({
 
             <div className="flex flex-wrap items-center justify-between gap-gutter-sm sm:gap-gutter-md">
               <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                {content.yearTag}
+                {renderTelemetry(content.yearTag, true)}
               </span>
               <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
-                {content.uptimeTag}
+                {renderTelemetry(content.uptimeTag, true)}
               </span>
             </div>
           </div>
