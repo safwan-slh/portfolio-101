@@ -21,7 +21,17 @@ export function ExperienceSection({ header, items }: ExperienceSectionProps) {
         description={header.description}
       />
 
-      <div className="border-t border-outline-variant divide-y divide-outline-variant">
+      {/* Desktop Column Spec Header */}
+      <div
+        className="hidden lg:grid lg:grid-cols-12 gap-gutter-md px-gutter-sm pb-gutter-sm font-mono text-label-sm text-on-surface-variant/80 uppercase"
+        aria-hidden="true"
+      >
+        <span className="lg:col-span-3">Period</span>
+        <span className="lg:col-span-6">Role &amp; Impact</span>
+        <span className="lg:col-span-3 text-right">Location</span>
+      </div>
+
+      <div className="border-y border-outline-variant divide-y divide-outline-variant">
         {items.map((item) => {
           const dotVariant =
             item.status === "current" ? "active" : item.status;
@@ -30,16 +40,29 @@ export function ExperienceSection({ header, items }: ExperienceSectionProps) {
           return (
             <div
               key={`${item.period}-${item.organization}`}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md py-gutter-lg items-start"
+              className="group grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm lg:gap-gutter-md px-gutter-xs sm:px-gutter-sm py-gutter-lg items-start transition-colors duration-state-change ease-state-change hover:bg-surface-container-low/55"
             >
-              <div className="lg:col-span-3 flex items-center gap-gutter-sm">
-                <StatusDot variant={dotVariant} />
-                <span
-                  className={`font-mono text-label-md uppercase tabular-nums ${
-                    isCurrent ? "text-on-surface" : "text-on-surface-variant"
-                  }`}
-                >
-                  {item.period}
+              <div className="lg:col-span-3 flex flex-wrap items-center justify-between lg:justify-start gap-x-gutter-md gap-y-gutter-xs">
+                <div className="flex items-center gap-gutter-sm">
+                  <StatusDot
+                    variant={dotVariant}
+                    className={
+                      isCurrent ? "motion-safe:animate-pulse" : undefined
+                    }
+                  />
+                  <span
+                    className={`font-mono text-label-md uppercase tabular-nums transition-colors duration-state-change ease-state-change ${
+                      isCurrent
+                        ? "text-on-surface"
+                        : "text-on-surface-variant group-hover:text-on-surface"
+                    }`}
+                  >
+                    {item.period}
+                  </span>
+                </div>
+
+                <span className="lg:hidden font-mono text-label-sm text-on-surface-variant uppercase shrink-0">
+                  {item.location}
                 </span>
               </div>
 
@@ -57,8 +80,8 @@ export function ExperienceSection({ header, items }: ExperienceSectionProps) {
                 </p>
               </div>
 
-              <div className="lg:col-span-3 lg:text-right">
-                <span className="font-mono text-mono-sm text-on-surface-variant uppercase">
+              <div className="hidden lg:block lg:col-span-3 lg:text-right">
+                <span className="font-mono text-mono-sm text-on-surface-variant group-hover:text-on-surface uppercase transition-colors duration-state-change ease-state-change">
                   {item.location}
                 </span>
               </div>
