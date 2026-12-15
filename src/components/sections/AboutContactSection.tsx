@@ -39,7 +39,7 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
     <section
       id="about"
       data-section-number="05"
-      className="relative z-10 px-gutter-lg md:px-gutter-xl py-12 md:py-section"
+      className="scroll-mt-20 sm:scroll-mt-12 lg:scroll-mt-0 relative z-10 px-gutter-lg md:px-gutter-xl py-12 md:py-section"
     >
       <SectionSeamCrosshairs />
 

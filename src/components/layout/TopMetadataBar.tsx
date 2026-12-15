@@ -9,7 +9,7 @@ interface TopMetadataBarProps {
 
 export function TopMetadataBar({ meta }: TopMetadataBarProps) {
   return (
-    <div className="hidden md:grid grid-cols-3 items-center border-b border-outline-variant px-gutter-xl py-gutter-md relative z-10">
+    <div className="hidden lg:grid grid-cols-3 items-center border-b border-outline-variant px-gutter-xl py-gutter-md relative z-10">
       <SectionSeamCrosshairs />
 
       <div className="flex items-center gap-gutter-sm">

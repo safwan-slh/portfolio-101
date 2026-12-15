@@ -11,7 +11,7 @@ export function ExperienceSection({ header, items }: ExperienceSectionProps) {
     <section
       id="experience"
       data-section-number="04"
-      className="relative z-10 border-b border-outline-variant px-gutter-lg md:px-gutter-xl py-12 md:py-section"
+      className="scroll-mt-20 sm:scroll-mt-12 lg:scroll-mt-0 relative z-10 border-b border-outline-variant px-gutter-lg md:px-gutter-xl py-12 md:py-section"
     >
       <SectionSeamCrosshairs />
 

@@ -49,7 +49,7 @@ export function ProjectsSection({ header, projects }: ProjectsSectionProps) {
     <section
       id="projects"
       data-section-number="02"
-      className="relative z-10 border-b border-outline-variant px-gutter-lg md:px-gutter-xl py-12 md:py-section"
+      className="scroll-mt-20 sm:scroll-mt-12 lg:scroll-mt-0 relative z-10 border-b border-outline-variant px-gutter-lg md:px-gutter-xl py-12 md:py-section"
     >
       <SectionSeamCrosshairs />
 
