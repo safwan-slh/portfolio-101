@@ -1,12 +1,23 @@
 import { ArrowDownRight } from "lucide-react";
 import type { HeroContent } from "@/data";
-import { Button, CornerBrackets, SectionSeamCrosshairs } from "@/components/ui";
+import {
+  Button,
+  CornerBrackets,
+  SectionSeamCrosshairs,
+  StatusDot,
+} from "@/components/ui";
 
 interface HeroSectionProps {
   content: HeroContent;
+  availabilityLabel?: string;
+  availabilityAriaLabel?: string;
 }
 
-export function HeroSection({ content }: HeroSectionProps) {
+export function HeroSection({
+  content,
+  availabilityLabel,
+  availabilityAriaLabel,
+}: HeroSectionProps) {
   return (
     <section
       id="hero"
@@ -24,18 +35,33 @@ export function HeroSection({ content }: HeroSectionProps) {
       </div>
 
       <div className="max-w-4xl mx-auto flex flex-col items-center gap-gutter-lg md:gap-gutter-xl relative z-10 py-gutter-sm md:py-gutter-lg">
-        {/* Top Eyebrow */}
-        <div className="flex flex-wrap items-center justify-center gap-gutter-sm sm:gap-gutter-md">
-          <span className="font-mono text-label-md text-on-surface-variant uppercase tabular-nums">
-            {content.eyebrow}
-          </span>
-          <span
-            className="h-px w-8 bg-outline-variant inline-block"
-            aria-hidden="true"
-          />
-          <span className="font-mono text-label-md text-on-surface-variant uppercase">
-            {content.location}
-          </span>
+        {/* Top Eyebrow + Mobile/Tablet Availability Status */}
+        <div className="flex flex-col items-center gap-gutter-lg">
+          {availabilityLabel && (
+            <div className="lg:hidden -mt-gutter-md inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded-sm">
+              <StatusDot
+                variant="active"
+                ariaLabel={availabilityAriaLabel}
+                className="motion-safe:animate-pulse"
+              />
+              <span className="font-mono text-label-sm text-on-surface uppercase">
+                {availabilityLabel}
+              </span>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-center gap-gutter-sm sm:gap-gutter-md">
+            <span className="font-mono text-label-md text-on-surface-variant uppercase tabular-nums">
+              {content.eyebrow}
+            </span>
+            <span
+              className="h-px w-8 bg-outline-variant inline-block"
+              aria-hidden="true"
+            />
+            <span className="font-mono text-label-md text-on-surface-variant uppercase">
+              {content.location}
+            </span>
+          </div>
         </div>
 
         {/* Centered Display Headline with 4 Corner Registration Brackets */}

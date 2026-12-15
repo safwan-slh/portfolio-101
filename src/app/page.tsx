@@ -13,6 +13,7 @@ import {
   HERO_CONTENT,
   PROJECTS,
   PROJECTS_HEADER,
+  SITE_META,
   SKILL_CATEGORIES,
   SKILLS_HEADER,
 } from "@/data";
@@ -20,7 +21,11 @@ import {
 export default function HomePage() {
   return (
     <PortfolioShell>
-      <HeroSection content={HERO_CONTENT} />
+      <HeroSection
+        content={HERO_CONTENT}
+        availabilityLabel={SITE_META.availabilityLabel}
+        availabilityAriaLabel={SITE_META.availabilityAriaLabel}
+      />
       <ProjectsSection header={PROJECTS_HEADER} projects={PROJECTS} />
       <SkillsSection header={SKILLS_HEADER} categories={SKILL_CATEGORIES} />
       <ExperienceSection header={EXPERIENCE_HEADER} items={EXPERIENCE_ITEMS} />
