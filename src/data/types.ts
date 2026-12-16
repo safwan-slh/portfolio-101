@@ -1,6 +1,8 @@
 export type SectionId = "hero" | "projects" | "skills" | "experience" | "about";
 
-export type ProjectId = "chronos" | "kinetix" | "aether" | "vektor";
+export type ProjectId = string;
+
+export type ProjectCategory = "BACKEND" | "FULL STACK" | "TOOLING" | "INFRA";
 
 export interface NavSectionItem {
   id: SectionId;
@@ -55,6 +57,8 @@ export interface SectionHeadingMeta {
 export interface ProjectCaseStudy {
   id: ProjectId;
   eyebrow: string;
+  category: ProjectCategory;
+  featured: boolean;
   year: string;
   title: string;
   summary: string;

@@ -83,6 +83,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: "chronos",
     eyebrow: "01 / DISTRIBUTED LEDGER",
+    category: "BACKEND",
+    featured: true,
     year: "2026",
     title: "Chronos Event Ledger",
     summary:
@@ -102,6 +104,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: "kinetix",
     eyebrow: "02 / EDGE OBSERVABILITY",
+    category: "FULL STACK",
+    featured: true,
     year: "2025",
     title: "Kinetix Edge Profiler",
     summary:
@@ -121,6 +125,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: "aether",
     eyebrow: "03 / DEVELOPER TOOLING",
+    category: "TOOLING",
+    featured: true,
     year: "2025",
     title: "Aether Schema Studio",
     summary:
@@ -140,6 +146,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: "vektor",
     eyebrow: "04 / FINTECH INFRASTRUCTURE",
+    category: "BACKEND",
+    featured: true,
     year: "2024",
     title: "Vektor Settlement API",
     summary:
@@ -154,6 +162,48 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Implemented an idempotent FastAPI orchestration gateway backed by distributed Redis locks, exponential-backoff webhook replay queues, and Terraform-managed multi-AZ workers.",
     outcome:
       "Processed $14M+ in monthly settlement volume at 99.98% uptime while reducing manual reconciliation time from 4 hours to under 5 minutes.",
+    repoUrl: "https://github.com",
+  },
+  {
+    id: "pulse",
+    eyebrow: "05 / REALTIME COLLABORATION",
+    category: "FULL STACK",
+    featured: false,
+    year: "2024",
+    title: "Pulse CRDT Workspace",
+    summary:
+      "Offline-first collaborative technical whiteboard and spec editor powered by Yjs CRDTs, WebSockets, and optimistic local IndexedDB persistence.",
+    role: "ROLE // Full Stack Engineer",
+    metric: "18MS SYNC P95",
+    actionLabel: "CASE STUDY",
+    stack: ["TypeScript", "Next.js", "WebSockets", "Redis"],
+    problem:
+      "Distributed engineering teams editing live architecture specs experienced frequent overwrite conflicts and stalled sessions on flaky connections.",
+    architecture:
+      "Built a WebSocket relay backed by Redis Pub/Sub and Yjs state vectors, pairing instant IndexedDB local writes with compact binary delta merges on reconnect.",
+    outcome:
+      "Achieved 18ms p95 multi-user cursor and document sync with zero lost edits across offline reconnects.",
+    repoUrl: "https://github.com",
+  },
+  {
+    id: "strata",
+    eyebrow: "06 / CLOUD INFRASTRUCTURE",
+    category: "INFRA",
+    featured: false,
+    year: "2023",
+    title: "Strata Preview Orchestrator",
+    summary:
+      "Ephemeral pull-request preview environment controller provisioning isolated Docker + Postgres sandboxes with automatic TTL teardown.",
+    role: "ROLE // Platform & DevOps Engineer",
+    metric: "65% LOWER CI COST",
+    actionLabel: "ARCHITECTURE",
+    stack: ["Go", "Docker", "Kubernetes", "Terraform"],
+    problem:
+      "Shared staging environments bottlenecked QA across squads and left idle cloud databases running overnight.",
+    architecture:
+      "Authored a Go Kubernetes operator triggered by GitHub webhooks that clones seeded PostgreSQL snapshots per PR and reaps idle namespaces after 2 hours.",
+    outcome:
+      "Cut preview spin-up time to 42 seconds and reduced monthly non-production cloud spend by 65%.",
     repoUrl: "https://github.com",
   },
 ];
