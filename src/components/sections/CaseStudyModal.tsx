@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import type { ProjectCaseStudy } from "@/data";
-import { Button, TechBadge } from "@/components/ui";
+import { Button, CornerBrackets, TechBadge } from "@/components/ui";
 import { playSound } from "@/lib/sound";
 
 interface CaseStudyModalProps {
@@ -145,6 +146,30 @@ export function CaseStudyModal({
             </span>
           </div>
         </div>
+
+        {/* Optional Framed 16:9 Project Preview (UI Screenshot or Architecture Diagram) */}
+        {project.preview && (
+          <figure className="px-gutter-md sm:px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low/45 flex flex-col gap-gutter-xs">
+            <div className="relative border border-outline-variant bg-surface p-gutter-xs rounded-sm">
+              <CornerBrackets size="sm" tone="outline" align="border" />
+              <div className="relative w-full aspect-[16/9] overflow-hidden bg-surface-container">
+                <Image
+                  src={project.preview.src}
+                  alt={project.preview.alt}
+                  fill
+                  unoptimized={project.preview.src.endsWith(".svg")}
+                  sizes="(max-width: 768px) 100vw, 720px"
+                  className="object-cover rounded-none"
+                />
+              </div>
+            </div>
+            {project.preview.caption && (
+              <figcaption className="font-mono text-label-sm text-on-surface-variant uppercase tracking-[0.6px] pt-gutter-xs">
+                {project.preview.caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
 
         {/* 3-Row Hairline Case Study Breakdown */}
         <div className="px-gutter-md sm:px-gutter-lg divide-y divide-outline-variant">

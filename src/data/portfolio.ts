@@ -100,6 +100,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
     outcome:
       "Sustained 48,000 events/sec at 11ms p95 write latency with zero duplicate ledger entries and 3.4x faster compliance audit queries.",
     repoUrl: "https://github.com",
+    preview: {
+      src: "/images/projects/chronos-architecture.svg",
+      alt: "Chronos Event Ledger system topology showing Go ingestion cluster, Apache Kafka partitions, partitioned PostgreSQL ledger, and React console",
+      caption: "FIG 01 // APPEND-ONLY EVENT INGESTION & AUDIT TOPOLOGY",
+    },
   },
   {
     id: "kinetix",

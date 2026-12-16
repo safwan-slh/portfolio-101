@@ -54,6 +54,12 @@ export interface SectionHeadingMeta {
   description?: string;
 }
 
+export interface ProjectPreviewImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface ProjectCaseStudy {
   id: ProjectId;
   eyebrow: string;
@@ -70,6 +76,7 @@ export interface ProjectCaseStudy {
   architecture: string;
   outcome: string;
   repoUrl: string;
+  preview?: ProjectPreviewImage;
 }
 
 export interface SkillCategory {
