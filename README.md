@@ -96,7 +96,7 @@ npm run start      # Serve production build locally
 1. **Content & Data:** Edit [`src/data/portfolio.ts`](./src/data/portfolio.ts) to update bio copy, navigation links, skills, experience timeline, and projects. Set `featured: true` on up to 4 projects for the home grid; additional projects automatically appear on `/projects`.
 2. **Project Previews (Optional):** Place screenshots or architecture diagrams in `public/images/projects/` and attach a `preview: { src, alt, caption }` object to any project in `src/data/portfolio.ts`.
 3. **CV / Resume Downloads:** Place downloadable PDF files at `public/cv.pdf` and `public/resume.pdf` (or adjust paths in `src/data/portfolio.ts`).
-4. **Live Email Delivery:** Wire your preferred provider (e.g., Resend, Nodemailer, or Web3Forms) inside [`src/app/api/contact/route.ts`](./src/app/api/contact/route.ts) using environment variables in `.env.local` (ignored by `.gitignore`).
+4. **Live Email Delivery (Resend):** Copy `.env.example` to `.env.local` and set `RESEND_API_KEY` and `CONTACT_TO_EMAIL`. Without a custom domain, [`src/app/api/contact/route.ts`](./src/app/api/contact/route.ts) sends via `onboarding@resend.dev` with `reply_to` set to the sender's email; once you verify a custom domain in Resend, optionally set `CONTACT_FROM_EMAIL`.
 
 ---
 
