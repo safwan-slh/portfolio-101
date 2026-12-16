@@ -472,3 +472,22 @@
     animation: none;
   }
 }
+
+/* ============================================================================
+ * PRINT STYLES (A4 Recruiter-Ready CV Output)
+ * ============================================================================ */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #1c1b1b !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

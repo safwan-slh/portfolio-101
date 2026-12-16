@@ -6,3 +6,4 @@ export { ProjectsArchiveClient } from "./ProjectsArchiveClient";
 export { SkillsSection } from "./SkillsSection";
 export { ExperienceSection } from "./ExperienceSection";
 export { AboutContactSection } from "./AboutContactSection";
+export { CvClient } from "./CvClient";

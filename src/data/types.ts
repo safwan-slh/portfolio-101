@@ -140,3 +140,39 @@ export interface AboutContactContent {
     errorFallback: string;
   };
 }
+
+export interface CvExperienceEntry {
+  period: string;
+  role: string;
+  companyAndLocation: string;
+  isCurrent?: boolean;
+  bullets: string[];
+}
+
+export interface CvStackGroup {
+  label: string;
+  items: string;
+}
+
+export interface CvContent {
+  editionLabel: string;
+  availabilityLine: string;
+  fullName: string;
+  roleHeadline: string;
+  summary: string;
+  email: string;
+  pdfHref: string;
+  portrait: {
+    src: string;
+    alt: string;
+  };
+  links: DirectChannelLink[];
+  experienceSpan: string;
+  experience: CvExperienceEntry[];
+  stackGroups: CvStackGroup[];
+  education: {
+    degree: string;
+    institutionAndPeriod: string;
+    languages: string;
+  };
+}

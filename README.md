@@ -38,7 +38,8 @@ A full-stack engineering portfolio built with **Next.js (App Router)**, **TypeSc
 | :--- | :--- | :--- |
 | `/` | Static | Main 5-section portfolio (`01 Hero`, `02 Projects`, `03 Stack`, `04 Experience`, `05 About & Contact`) |
 | `/projects` | Static | Filterable engineering archive with `GRID` and `INDEX` views + `CaseStudyModal` |
-| `POST /api/contact` | Dynamic | Contact inquiry endpoint with server-side validation and honeypot spam protection |
+| `/cv` | Static | Print-ready Curriculum Vitae sheet with `COPY EMAIL`, `PRINT`, and `PDF` download |
+| `POST /api/contact` | Dynamic | Contact inquiry endpoint with Resend delivery, validation, rate limiting, and honeypot protection |
 
 ---
 
