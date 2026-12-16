@@ -6,6 +6,7 @@ import type { ProjectCaseStudy, ProjectId, SectionHeadingMeta } from "@/data";
 import {
   Button,
   CrosshairMarker,
+  Reveal,
   SectionHeader,
   SectionSeamCrosshairs,
 } from "@/components/ui";
@@ -64,11 +65,13 @@ export function ProjectsSection({ header, projects }: ProjectsSectionProps) {
     >
       <SectionSeamCrosshairs />
 
-      <SectionHeader
-        eyebrow={header.eyebrow}
-        title={header.title}
-        description={header.description}
-      />
+      <Reveal>
+        <SectionHeader
+          eyebrow={header.eyebrow}
+          title={header.title}
+          description={header.description}
+        />
+      </Reveal>
 
       {/* 2x2 Architectural Grid with Center Crosshair (+) */}
       <div className="relative grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
@@ -76,40 +79,43 @@ export function ProjectsSection({ header, projects }: ProjectsSectionProps) {
           <CrosshairMarker className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20" />
         )}
 
-        {featuredProjects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            onSelect={(selected) => setActiveProjectId(selected.id)}
-          />
+        {featuredProjects.map((project, idx) => (
+          <Reveal key={project.id} delayMs={idx * 65} className="h-full">
+            <ProjectCard
+              project={project}
+              onSelect={(selected) => setActiveProjectId(selected.id)}
+            />
+          </Reveal>
         ))}
       </div>
 
       {/* Archive Footer Strip */}
       {projects.length > featuredProjects.length && (
-        <div className="mt-gutter-xl pt-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-          <span className="font-mono text-label-sm text-on-surface-variant uppercase tabular-nums">
-            SHOWING{" "}
-            <span className="text-on-surface">{featuredCount}</span> FEATURED OF{" "}
-            <span className="text-on-surface">{totalCount}</span> SYSTEMS
-          </span>
-
-          <Button
-            href="/projects"
-            variant="secondary"
-            size="base"
-            className="w-full sm:w-auto"
-          >
-            <span className="tabular-nums">
-              VIEW ALL PROJECTS [{totalCount}]
+        <Reveal delayMs={160}>
+          <div className="mt-gutter-xl pt-gutter-lg border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <span className="font-mono text-label-sm text-on-surface-variant uppercase tabular-nums">
+              SHOWING{" "}
+              <span className="text-on-surface">{featuredCount}</span> FEATURED
+              OF <span className="text-on-surface">{totalCount}</span> SYSTEMS
             </span>
-            <ArrowUpRight
-              className="w-3.5 h-3.5 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-          </Button>
-        </div>
+
+            <Button
+              href="/projects"
+              variant="secondary"
+              size="base"
+              className="w-full sm:w-auto"
+            >
+              <span className="tabular-nums">
+                VIEW ALL PROJECTS [{totalCount}]
+              </span>
+              <ArrowUpRight
+                className="w-3.5 h-3.5 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            </Button>
+          </div>
+        </Reveal>
       )}
 
       <CaseStudyModal

@@ -14,6 +14,7 @@ import type { AboutContactContent } from "@/data";
 import {
   Button,
   CornerBrackets,
+  Reveal,
   SectionHeader,
   SectionSeamCrosshairs,
 } from "@/components/ui";
@@ -123,45 +124,47 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
         <div className="absolute -right-16 -bottom-16 w-56 h-56 md:-right-24 md:-bottom-24 md:w-80 md:h-80 rounded-full border border-dashed border-outline-variant/75 motion-safe:animate-[spin_120s_linear_infinite]" />
       </div>
 
-      <SectionHeader
-        eyebrow={content.header.eyebrow}
-        title={content.header.title}
-        withBottomDivider
-        actions={
-          <>
-            <Button
-              href={content.headerActions.cv.href}
-              variant="secondary"
-              size="base"
-            >
-              <span>{content.headerActions.cv.label}</span>
-              <ArrowUpRight
-                className="w-3.5 h-3.5 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            </Button>
+      <Reveal>
+        <SectionHeader
+          eyebrow={content.header.eyebrow}
+          title={content.header.title}
+          withBottomDivider
+          actions={
+            <>
+              <Button
+                href={content.headerActions.cv.href}
+                variant="secondary"
+                size="base"
+              >
+                <span>{content.headerActions.cv.label}</span>
+                <ArrowUpRight
+                  className="w-3.5 h-3.5 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </Button>
 
-            <Button
-              href={content.headerActions.resume.href}
-              download={content.headerActions.resume.download}
-              variant="primary"
-              size="base"
-            >
-              <span>{content.headerActions.resume.label}</span>
-              <Download
-                className="w-3.5 h-3.5 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-y-0.5"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-            </Button>
-          </>
-        }
-      />
+              <Button
+                href={content.headerActions.resume.href}
+                download={content.headerActions.resume.download}
+                variant="primary"
+                size="base"
+              >
+                <span>{content.headerActions.resume.label}</span>
+                <Download
+                  className="w-3.5 h-3.5 shrink-0 transition-transform duration-state-change ease-state-change group-hover/btn:translate-y-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </Button>
+            </>
+          }
+        />
+      </Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start relative z-10">
         {/* Left: Bio + Editorial Portrait + Direct Channels */}
-        <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
+        <Reveal delayMs={60} className="lg:col-span-6 flex flex-col gap-gutter-lg">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-start">
             <div className="relative sm:col-span-5 border border-outline-variant bg-surface-container-low p-gutter-xs rounded-sm">
               <CornerBrackets size="sm" tone="outline" align="border" />
@@ -246,10 +249,11 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
               </a>
             ))}
           </div>
-        </div>
+        </Reveal>
 
         {/* Right: Direct Message Form */}
-        <div className="group/form relative lg:col-span-6 bg-surface-container-low border border-outline-variant focus-within:border-primary transition-colors duration-state-change ease-state-change rounded-sm p-gutter-md sm:p-gutter-lg">
+        <Reveal delayMs={130} className="lg:col-span-6">
+          <div className="group/form relative bg-surface-container-low border border-outline-variant focus-within:border-primary transition-colors duration-state-change ease-state-change rounded-sm p-gutter-md sm:p-gutter-lg">
           <span
             className="absolute inset-0 opacity-0 group-focus-within/form:opacity-100 transition-opacity duration-state-change ease-state-change pointer-events-none"
             aria-hidden="true"
@@ -396,7 +400,8 @@ export function AboutContactSection({ content }: AboutContactSectionProps) {
               )}
             </div>
           </form>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

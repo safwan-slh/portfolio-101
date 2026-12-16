@@ -62,7 +62,7 @@ export function HeroSection({
 
       <div className="w-full max-w-4xl mx-auto flex flex-col items-center gap-gutter-lg md:gap-gutter-xl relative z-10 py-gutter-sm md:py-gutter-lg">
         {/* Top Eyebrow + Mobile/Tablet Availability Status */}
-        <div className="flex flex-col items-center gap-gutter-lg">
+        <div className="flex flex-col items-center gap-gutter-lg animate-swiss-enter">
           {availabilityLabel && (
             <div className="lg:hidden -mt-gutter-md inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs bg-surface-container-low border border-outline-variant rounded-sm">
               <StatusDot
@@ -91,7 +91,7 @@ export function HeroSection({
         </div>
 
         {/* Centered Display Headline with 4 Corner Registration Brackets */}
-        <div className="relative px-gutter-md py-gutter-md sm:px-gutter-lg md:px-gutter-xl md:py-gutter-lg w-full text-center">
+        <div className="relative px-gutter-md py-gutter-md sm:px-gutter-lg md:px-gutter-xl md:py-gutter-lg w-full text-center animate-swiss-enter [animation-delay:70ms]">
           <CornerBrackets size="lg" tone="outline" />
           <h1 className="font-display text-display-lg-mobile sm:text-display-md md:text-display-lg text-on-surface text-balance uppercase">
             {content.headlineLines[0]}
@@ -108,7 +108,7 @@ export function HeroSection({
           />
 
           {/* Left Column: Editorial Intro + Actions */}
-          <div className="md:pr-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div className="md:pr-gutter-xl flex flex-col justify-between gap-gutter-lg animate-swiss-enter [animation-delay:140ms]">
             <p className="font-mono text-body-md text-on-surface-variant text-pretty">
               <strong className="text-on-surface font-medium">
                 {content.brandPrefix}
@@ -148,7 +148,7 @@ export function HeroSection({
           </div>
 
           {/* Right Column: Monospace Technical Metadata */}
-          <div className="md:pl-gutter-xl flex flex-col justify-end gap-gutter-md md:pt-gutter-xl">
+          <div className="md:pl-gutter-xl flex flex-col justify-end gap-gutter-md md:pt-gutter-xl animate-swiss-enter [animation-delay:200ms]">
             <div className="flex flex-col gap-gutter-xs">
               <p className="font-mono text-mono-sm text-on-surface-variant">
                 {renderTelemetry(content.roleLine)}
