@@ -154,6 +154,9 @@ export function HeroSection({
                 {renderTelemetry(content.roleLine)}
               </p>
               <p className="font-mono text-mono-sm text-on-surface-variant">
+                {renderTelemetry(content.stack)}
+              </p>
+              <p className="font-mono text-mono-sm text-on-surface-variant">
                 {renderTelemetry(content.engineerLine, true)}
               </p>
             </div>

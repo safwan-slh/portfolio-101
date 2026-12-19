@@ -53,10 +53,10 @@ export const NAV_SECTIONS: NavSectionItem[] = [
 export const HERO_CONTENT: HeroContent = {
   eyebrow: "01 / HERO",
   location: "BANGKOK, TH",
-  headlineLines: ["ARCHITECTING RESILIENT", "FULL-STACK SYSTEMS."],
-  brandPrefix: "SAFWAN//DEV",
+  headlineLines: ["BUILDING FAST, TYPE-SAFE", "FULL-STACK WEB APPS."],
+  brandPrefix: "I'm Safwan,",
   introText:
-    " is a full-stack engineering practice built around resilient distributed APIs, type-safe interfaces, and production-grade web architecture across desktop and cloud.",
+    "  a Full-Stack Developer focused on building clean user interfaces, reliable APIs, and production-ready web applications from database to deployment.",
   primaryCta: {
     label: "Explore Selected Work",
     href: "#projects",
@@ -66,150 +66,48 @@ export const HERO_CONTENT: HeroContent = {
     href: "#about",
   },
   roleLine:
-    "ROLE // Full Stack Architecture, Type-Safe APIs, Distributed Backends, UI Systems",
+    "ROLE // Full-Stack Developer",
+  stack:"STACK // Next.js, TypeScript, Node.js, PostgreSQL",
   engineerLine: "ENGINEER // SAFWAN SALAEH · 1+ Yrs Experience",
   yearTag: "YEAR // 2026",
-  uptimeTag: "UPTIME // 99.98%",
+  uptimeTag: "STATUS // AVAILABLE",
 };
 
 export const PROJECTS_HEADER: SectionHeadingMeta = {
   eyebrow: "02 / FEATURED PROJECTS",
   title: "Selected Engineering Work",
   description:
-    "Four production systems spanning distributed event pipelines, edge observability, developer tooling, and financial settlement.",
+    "Selected full-stack web applications focused on clean UI, type-safe APIs, and scalable database design.",
 };
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: "chronos",
-    eyebrow: "01 / DISTRIBUTED LEDGER",
-    category: "BACKEND",
+    eyebrow: "01 / FULL-STACK WEB",
+    category: "FULL STACK",
     featured: true,
     year: "2026",
-    title: "Chronos Event Ledger",
+    title: "Team kanban board",
     summary:
-      "Fault-tolerant event sourcing and audit-log pipeline built with Go, Apache Kafka, and partitioned PostgreSQL. Sustains 48,000 events/sec at 11ms p95 write latency.",
-    role: "ROLE // Lead Backend & Systems Architect",
-    metric: "48K EVT/S · 11MS P95",
-    actionLabel: "ARCHITECTURE",
-    stack: ["Go", "Kafka", "PostgreSQL", "React"],
+      "Real-time team task management app with drag-and-drop boards, role-based workspace permissions, and optimistic UI updates. Built with fractional indexing for smooth card reordering and PostgreSQL for relational data integrity.",
+    role: "ROLE // Full Stack Developer",
+    metric: "REAL-TIME SYNC · OPTIMISTIC UI",
+    stack: ["Next.js","Node.js", "PostgreSQL", "Tailwind CSS"],
     problem:
-      "High-volume financial audit trails suffered from write-lock contention and out-of-order replay under burst traffic above 15,000 events/sec.",
+    "Standard task boards often suffer from laggy drag-and-drop updates, database bottlenecks when reordering multiple cards, and state conflicts when teammates edit the same board simultaneously.",
     architecture:
-      "Designed an append-only Go ingestion cluster partitioned by tenant key over Apache Kafka, writing into monthly range-partitioned PostgreSQL tables with deterministic idempotency keys and a React inspection console.",
+    "Built with Next.js and PostgreSQL using fractional indexing for O(1) card reordering without updating entire columns. Implemented optimistic UI updates for instant drag feedback and role-based access control (RBAC) for workspace security.",
     outcome:
-      "Sustained 48,000 events/sec at 11ms p95 write latency with zero duplicate ledger entries and 3.4x faster compliance audit queries.",
+    "Smooth drag-and-drop across columns, real-time workspace synchronization, member role permissions (Admin/Member), and full-stack type safety from database schema to UI.",
+    demoLabel: "LIVE DEMO",
+    repoLabel: "GITHUB",
+    demoUrl:"https://vercel.com",
     repoUrl: "https://github.com",
     preview: {
       src: "/images/projects/chronos-architecture.svg",
       alt: "Chronos Event Ledger system topology showing Go ingestion cluster, Apache Kafka partitions, partitioned PostgreSQL ledger, and React console",
-      caption: "FIG 01 // APPEND-ONLY EVENT INGESTION & AUDIT TOPOLOGY",
+      caption: "FIG 01 // REAL-TIME KANBAN BOARD & DRAG-AND-DROP WORKSPACE",
     },
-  },
-  {
-    id: "kinetix",
-    eyebrow: "02 / EDGE OBSERVABILITY",
-    category: "FULL STACK",
-    featured: true,
-    year: "2025",
-    title: "Kinetix Edge Profiler",
-    summary:
-      "Real-time WebAssembly telemetry dashboard for inspecting serverless worker cold starts, flamegraphs, and heap allocations with sub-4ms instrumentation overhead.",
-    role: "ROLE // Full Stack & Runtime Engineer",
-    metric: "<4MS OVERHEAD",
-    actionLabel: "LIVE DEMO",
-    stack: ["Rust", "Next.js", "TypeScript", "ClickHouse"],
-    problem:
-      "Serverless edge workers lacked lightweight flamegraph and heap telemetry without adding noticeable cold-start or request latency.",
-    architecture:
-      "Built a Rust-to-WebAssembly sampling agent streaming compact binary frames into ClickHouse, paired with a Next.js + TypeScript canvas flamegraph explorer.",
-    outcome:
-      "Reduced instrumentation overhead to under 4ms per invocation and helped product teams cut p99 cold-start duration by 38%.",
-    repoUrl: "https://github.com",
-  },
-  {
-    id: "aether",
-    eyebrow: "03 / DEVELOPER TOOLING",
-    category: "TOOLING",
-    featured: true,
-    year: "2025",
-    title: "Aether Schema Studio",
-    summary:
-      "Zero-downtime SQL & GraphQL schema migration engine with automated AST diffing, lock-safety checks, and interactive ER graph inspection.",
-    role: "ROLE // Creator & Core Maintainer",
-    metric: "1.2K GITHUB STARS",
-    actionLabel: "REPOSITORY",
-    stack: ["TypeScript", "Node.js", "GraphQL", "Docker"],
-    problem:
-      "Coordinating SQL and GraphQL schema changes across microservice squads frequently caused breaking deploys and table-locking migrations.",
-    architecture:
-      "Created a TypeScript/Node.js AST diffing engine that validates backward compatibility, flags unsafe locks in CI, and renders interactive ER dependency graphs inside Dockerized previews.",
-    outcome:
-      "Adopted by 1.2k+ developers on GitHub and eliminated schema-related production rollbacks across four internal engineering teams.",
-    repoUrl: "https://github.com",
-  },
-  {
-    id: "vektor",
-    eyebrow: "04 / FINTECH INFRASTRUCTURE",
-    category: "BACKEND",
-    featured: true,
-    year: "2024",
-    title: "Vektor Settlement API",
-    summary:
-      "Idempotent multi-currency payment orchestration gateway with distributed Redis locking, webhook replay queues, and real-time reconciliation.",
-    role: "ROLE // Senior Full Stack Engineer",
-    metric: "$14M+ MONTHLY VOL",
-    actionLabel: "CASE STUDY",
-    stack: ["Python", "FastAPI", "Redis", "Terraform"],
-    problem:
-      "Multi-currency payouts across regional payment rails faced partial failures, stale webhook states, and manual end-of-day reconciliation.",
-    architecture:
-      "Implemented an idempotent FastAPI orchestration gateway backed by distributed Redis locks, exponential-backoff webhook replay queues, and Terraform-managed multi-AZ workers.",
-    outcome:
-      "Processed $14M+ in monthly settlement volume at 99.98% uptime while reducing manual reconciliation time from 4 hours to under 5 minutes.",
-    repoUrl: "https://github.com",
-  },
-  {
-    id: "pulse",
-    eyebrow: "05 / REALTIME COLLABORATION",
-    category: "FULL STACK",
-    featured: false,
-    year: "2024",
-    title: "Pulse CRDT Workspace",
-    summary:
-      "Offline-first collaborative technical whiteboard and spec editor powered by Yjs CRDTs, WebSockets, and optimistic local IndexedDB persistence.",
-    role: "ROLE // Full Stack Engineer",
-    metric: "18MS SYNC P95",
-    actionLabel: "CASE STUDY",
-    stack: ["TypeScript", "Next.js", "WebSockets", "Redis"],
-    problem:
-      "Distributed engineering teams editing live architecture specs experienced frequent overwrite conflicts and stalled sessions on flaky connections.",
-    architecture:
-      "Built a WebSocket relay backed by Redis Pub/Sub and Yjs state vectors, pairing instant IndexedDB local writes with compact binary delta merges on reconnect.",
-    outcome:
-      "Achieved 18ms p95 multi-user cursor and document sync with zero lost edits across offline reconnects.",
-    repoUrl: "https://github.com",
-  },
-  {
-    id: "strata",
-    eyebrow: "06 / CLOUD INFRASTRUCTURE",
-    category: "INFRA",
-    featured: false,
-    year: "2023",
-    title: "Strata Preview Orchestrator",
-    summary:
-      "Ephemeral pull-request preview environment controller provisioning isolated Docker + Postgres sandboxes with automatic TTL teardown.",
-    role: "ROLE // Platform & DevOps Engineer",
-    metric: "65% LOWER CI COST",
-    actionLabel: "ARCHITECTURE",
-    stack: ["Go", "Docker", "Kubernetes", "Terraform"],
-    problem:
-      "Shared staging environments bottlenecked QA across squads and left idle cloud databases running overnight.",
-    architecture:
-      "Authored a Go Kubernetes operator triggered by GitHub webhooks that clones seeded PostgreSQL snapshots per PR and reaps idle namespaces after 2 hours.",
-    outcome:
-      "Cut preview spin-up time to 42 seconds and reduced monthly non-production cloud spend by 65%.",
-    repoUrl: "https://github.com",
   },
 ];
 

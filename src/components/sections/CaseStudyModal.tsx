@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import type { ProjectCaseStudy } from "@/data";
@@ -58,10 +59,10 @@ export function CaseStudyModal({
       if (e.key === "Escape") {
         playSound("click");
         onClose();
-      } else if (e.key === "ArrowLeft") {
+      } else if (e.key === "ArrowLeft" && totalCount > 1) {
         playSound("navTick");
         onPrev();
-      } else if (e.key === "ArrowRight") {
+      } else if (e.key === "ArrowRight" && totalCount > 1) {
         playSound("navTick");
         onNext();
       }
@@ -73,14 +74,14 @@ export function CaseStudyModal({
       document.removeEventListener("keydown", handleKeyDown);
       previousFocusRef.current?.focus({ preventScroll: true });
     };
-  }, [isOpen, onClose, onPrev, onNext]);
+  }, [isOpen, totalCount, onClose, onPrev, onNext]);
 
-  if (!project) return null;
+  if (!project || typeof document === "undefined") return null;
 
   const formattedIndex = String(currentIndex).padStart(2, "0");
   const formattedTotal = String(totalCount).padStart(2, "0");
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -99,7 +100,7 @@ export function CaseStudyModal({
         className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-surface border border-outline rounded-sm shadow-sm focus:outline-none motion-safe:animate-[modal-panel-in_240ms_cubic-bezier(0.2,0,0,1)]"
       >
         {/* Sticky Modal Top Bar */}
-        <div className="sticky top-0 z-10 bg-surface/95 backdrop-blur-sm flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md">
+        <div className="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant px-gutter-md sm:px-gutter-lg py-gutter-md">
           <div className="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
             <span className="font-mono text-label-md text-on-surface-variant uppercase tabular-nums">
               {project.eyebrow}
@@ -216,33 +217,37 @@ export function CaseStudyModal({
             </span>
 
             <div className="flex flex-wrap items-center justify-end gap-gutter-xs sm:gap-gutter-sm">
-              <Button
-                variant="utility"
-                size="sm"
-                sound="navTick"
-                onClick={onPrev}
-              >
-                <ArrowLeft
-                  className="w-3 h-3 transition-transform duration-state-change ease-state-change group-hover/btn:-translate-x-0.5"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-                <span>PREV</span>
-              </Button>
+              {totalCount > 1 && (
+                <>
+                  <Button
+                    variant="utility"
+                    size="sm"
+                    sound="navTick"
+                    onClick={onPrev}
+                  >
+                    <ArrowLeft
+                      className="w-3 h-3 transition-transform duration-state-change ease-state-change group-hover/btn:-translate-x-0.5"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span>PREV</span>
+                  </Button>
 
-              <Button
-                variant="utility"
-                size="sm"
-                sound="navTick"
-                onClick={onNext}
-              >
-                <span>NEXT</span>
-                <ArrowRight
-                  className="w-3 h-3 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              </Button>
+                  <Button
+                    variant="utility"
+                    size="sm"
+                    sound="navTick"
+                    onClick={onNext}
+                  >
+                    <span>NEXT</span>
+                    <ArrowRight
+                      className="w-3 h-3 transition-transform duration-state-change ease-state-change group-hover/btn:translate-x-0.5"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </Button>
+                </>
+              )}
 
               <Button
                 href={project.repoUrl}
@@ -262,6 +267,7 @@ export function CaseStudyModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

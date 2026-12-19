@@ -43,6 +43,7 @@ export interface HeroContent {
     href: string;
   };
   roleLine: string;
+  stack: string;
   engineerLine: string;
   yearTag: string;
   uptimeTag: string;
@@ -70,12 +71,14 @@ export interface ProjectCaseStudy {
   summary: string;
   role: string;
   metric: string;
-  actionLabel: string;
+  demoLabel: string;
+  repoLabel: string;
   stack: string[];
   problem: string;
   architecture: string;
   outcome: string;
-  repoUrl: string;
+  demoUrl?: string;
+  repoUrl?: string;
   preview?: ProjectPreviewImage;
 }
 

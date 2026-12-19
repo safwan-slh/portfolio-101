@@ -60,23 +60,39 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           <span>{project.metric}</span>
         </span>
 
-        <Button
-          variant="utility"
-          size="compact"
-          invertOnHover
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelect(project);
-          }}
-          className="shrink-0"
-        >
-          <span>{project.actionLabel}</span>
-          <ArrowUpRight
-            className="w-3.5 h-3.5 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            strokeWidth={1.75}
-            aria-hidden="true"
-          />
-        </Button>
+        <div className="flex items-center gap-gutter-xs">
+          {project.demoUrl && (
+            <Button
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="utility"
+              size="compact"
+              invertOnHover
+              onClick={(e) => e.stopPropagation()}
+              className="shrink-0"
+            >
+              <span>{project.demoLabel}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 ..." strokeWidth={1.75} aria-hidden="true" />
+            </Button>
+          )}
+
+          {project.repoUrl && (
+            <Button
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="utility"
+              size="compact"
+              invertOnHover
+              onClick={(e) => e.stopPropagation()}
+              className="shrink-0"
+            >
+              <span>{project.repoLabel}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 ..." strokeWidth={1.75} aria-hidden="true" />
+            </Button>
+          )}
+        </div>
       </footer>
     </article>
   );
