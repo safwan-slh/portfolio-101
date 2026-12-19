@@ -67,7 +67,7 @@ export const HERO_CONTENT: HeroContent = {
   },
   roleLine:
     "ROLE // Full-Stack Developer",
-  stack:"STACK // Next.js, TypeScript, Node.js, PostgreSQL",
+  stack: "STACK // Next.js, TypeScript, Node.js, PostgreSQL",
   engineerLine: "ENGINEER // SAFWAN SALAEH · 1+ Yrs Experience",
   yearTag: "YEAR // 2026",
   uptimeTag: "STATUS // AVAILABLE",
@@ -92,16 +92,16 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Real-time team task management app with drag-and-drop boards, role-based workspace permissions, and optimistic UI updates. Built with fractional indexing for smooth card reordering and PostgreSQL for relational data integrity.",
     role: "ROLE // Full Stack Developer",
     metric: "REAL-TIME SYNC · OPTIMISTIC UI",
-    stack: ["Next.js","Node.js", "PostgreSQL", "Tailwind CSS"],
+    stack: ["Next.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
     problem:
-    "Standard task boards often suffer from laggy drag-and-drop updates, database bottlenecks when reordering multiple cards, and state conflicts when teammates edit the same board simultaneously.",
+      "Standard task boards often suffer from laggy drag-and-drop updates, database bottlenecks when reordering multiple cards, and state conflicts when teammates edit the same board simultaneously.",
     architecture:
-    "Built with Next.js and PostgreSQL using fractional indexing for O(1) card reordering without updating entire columns. Implemented optimistic UI updates for instant drag feedback and role-based access control (RBAC) for workspace security.",
+      "Built with Next.js and PostgreSQL using fractional indexing for O(1) card reordering without updating entire columns. Implemented optimistic UI updates for instant drag feedback and role-based access control (RBAC) for workspace security.",
     outcome:
-    "Smooth drag-and-drop across columns, real-time workspace synchronization, member role permissions (Admin/Member), and full-stack type safety from database schema to UI.",
+      "Smooth drag-and-drop across columns, real-time workspace synchronization, member role permissions (Admin/Member), and full-stack type safety from database schema to UI.",
     demoLabel: "LIVE DEMO",
     repoLabel: "GITHUB",
-    demoUrl:"https://vercel.com",
+    demoUrl: "https://vercel.com",
     repoUrl: "https://github.com",
     preview: {
       src: "/images/projects/chronos-architecture.svg",
@@ -122,32 +122,33 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     index: "01",
     title: "Frontend & Interface",
-    skills: ["TypeScript", "React 19", "Next.js", "Tailwind CSS", "WebAssembly"],
-    experienceTier: "PRIMARY · 5 YRS",
+    skills: ["TypeScript", "React", "Next.js", "Vite", "Tailwind CSS", "shadcn/ui"],
+    experienceTier: "PRIMARY · DAILY USE",
   },
   {
     index: "02",
     title: "Backend & APIs",
-    skills: ["Node.js", "Go", "Python (FastAPI)", "GraphQL", "gRPC"],
-    experienceTier: "PRIMARY · 5 YRS",
+    skills: ["Node.js", "Express.js", "REST APIs", "Better Auth", "JWT / OAuth", "Zod"],
+    experienceTier: "PRIMARY · CORE",
   },
   {
     index: "03",
-    title: "Data & Messaging",
+    title: "Database & Storage",
     skills: [
       "PostgreSQL",
-      "Redis",
-      "Apache Kafka",
-      "ClickHouse",
+      "MySQL",
       "Prisma ORM",
+      "Drizzle ORM",
+      "Supabase",
+      "Neon",
     ],
-    experienceTier: "PRODUCTION · 4 YRS",
+    experienceTier: "CORE · PRODUCTION",
   },
   {
     index: "04",
-    title: "Cloud & Observability",
-    skills: ["Docker", "Kubernetes", "Terraform", "AWS", "OpenTelemetry"],
-    experienceTier: "INFRA · 4 YRS",
+    title: "Deployment & Tools",
+    skills: ["Git & GitHub", "Docker", "Vercel", "Postman", "Figma"],
+    experienceTier: "TOOLING · WORKFLOW",
   },
 ];
 
