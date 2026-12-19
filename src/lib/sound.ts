@@ -7,6 +7,7 @@ export type SoundKind =
 
 const SFX_STORAGE_KEY = "safwan-sfx";
 const SFX_EVENT = "safwan-sfx-change";
+const MASTER_GAIN = 10;
 
 let audioCtx: AudioContext | null = null;
 
@@ -99,7 +100,10 @@ function scheduleTone(
 
   // Fast attack + exponential decay eliminates audio popping
   amp.gain.setValueAtTime(0.0001, startAt);
-  amp.gain.linearRampToValueAtTime(gain, startAt + 0.002);
+  amp.gain.linearRampToValueAtTime(
+    Math.min(1, gain * MASTER_GAIN),
+    startAt + 0.002,
+  );
   amp.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
 
   osc.connect(amp);

@@ -68,7 +68,7 @@ export const HERO_CONTENT: HeroContent = {
   roleLine:
     "ROLE // Full-Stack Developer",
   stack: "STACK // Next.js, TypeScript, Node.js, PostgreSQL",
-  engineerLine: "ENGINEER // SAFWAN SALAEH · 1+ Yrs Experience",
+  engineerLine: "ENGINEER // SAFWAN SALAEH · Junior Full-Stack",
   yearTag: "YEAR // 2026",
   uptimeTag: "STATUS // AVAILABLE",
 };
@@ -153,37 +153,37 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 ];
 
 export const EXPERIENCE_HEADER: SectionHeadingMeta = {
-  eyebrow: "04 / CAREER HISTORY",
-  title: "Experience Timeline",
+  eyebrow: "04 / EXPERIENCE & EDUCATION",
+  title: "Experience & Education",
   description:
-    "Production engineering roles, architectural ownership, and measurable delivery across 5+ years.",
+    "Internship experience, independent full-stack development, and academic background.",
 };
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    period: "2023 — PRESENT",
-    title: "Senior Full Stack Engineer",
-    organization: "FinCore Asia",
+    period: "MAR 2026 – PRESENT",
+    title: "Full-Stack Developer (Independent Projects)",
+    organization: "Self-Directed",
     summary:
-      "Led multi-currency settlement APIs and real-time ledger pipelines in Go, TypeScript, and PostgreSQL (99.98% uptime, 11ms p95 write latency).",
-    location: "BANGKOK · HYBRID",
+      "Developing independent full-stack projects end-to-end—from UI design and relational database modeling to backend APIs, role-based access control, and cloud deployment.",
+    location: "REMOTE ",
     status: "current",
   },
   {
-    period: "2021 — 2023",
-    title: "Platform Lead & Full Stack Engineer",
-    organization: "Northstar Labs",
+    period: "NOV 2025 – FEB 2026",
+    title: "Frontend Developer Intern",
+    organization: "Bangkok Web Solution Co., Ltd.",
     summary:
-      "Architected event-driven Kafka services, GraphQL schema tooling, and shared React design-system infrastructure across four product squads.",
+      "Contributed to UI design and frontend development for web applications, translating mockups into responsive interfaces and reusable components.",
     location: "BANGKOK · ONSITE",
     status: "past",
   },
   {
-    period: "2017 — 2021",
-    title: "B.Eng. Computer Engineering",
-    organization: "Chulalongkorn University",
+    period: "2022 — 2026",
+    title: "B.Sc. Computer and Informatics for Management",
+    organization: "Prince of Songkla University",
     summary:
-      "Focused on distributed systems and compiler tooling; senior thesis on deterministic state-machine replication.",
+      "Focused on web development, database systems, and UI/graphic design; built a full-stack graphic design commission platform covering client orders, workflow tracking, and admin management.",
     location: "EDUCATION",
     status: "education",
   },
@@ -210,9 +210,9 @@ export const ABOUT_CONTACT_CONTENT: AboutContactContent = {
     alt: "Black and white studio portrait of Krit Srisai",
   },
   bioLead:
-    "I approach full-stack engineering with architectural discipline: clear boundaries, measurable latency budgets, and interfaces that respect the user’s attention.",
+    "I approach full-stack development with a focus on clean user interfaces, maintainable type-safe code, and reliable backend systems that solve real-world problems.",
   bioSecondary:
-    "Previously Senior Full Stack Engineer at FinCore Asia and Platform Lead at Northstar Labs. B.Eng. in Computer Engineering, Chulalongkorn University.",
+    "Previously a Frontend Developer Intern at Bangkok Web Solution Co., Ltd., and a graduate in Computer and Informatics for Management from Prince of Songkla University.",
   directChannelsHeading: "DIRECT CHANNELS",
   email: "safwansalaeh.work@gmail.com",
   copyEmailLabel: "COPY EMAIL",
@@ -225,12 +225,12 @@ export const ABOUT_CONTACT_CONTENT: AboutContactContent = {
     title: "Send an Inquiry",
     responseSla: "RESPONSE < 24H",
     nameLabel: "Name / Company",
-    namePlaceholder: "Alex Chen — Acme Engineering",
+    namePlaceholder: "Your name or company",
     emailLabel: "Work Email",
-    emailPlaceholder: "alex@acme.dev",
+    emailPlaceholder: "name@company.com",
     messageLabel: "Role or Project Scope",
     messagePlaceholder:
-      "Hiring for Senior Full Stack Engineer (TypeScript / Go)...",
+      "Hiring for Full-Stack Developer (Next.js / TypeScript)...",
     submitLabel: "Send Inquiry",
     sendingLabel: "Sending...",
     feedbackMessage: "INQUIRY LOGGED — THANK YOU",
